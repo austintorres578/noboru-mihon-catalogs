@@ -589,10 +589,23 @@ for _, key in ipairs(THEME_ORDER) do
 	writeFile(catalogsDir .. "/" .. THEMES[key].File, templates[key])
 end
 
+-- catalogs written by hand (manual folder) are copied as they are.
+-- Add new ones here: Lua has no folder listing.
+local MANUAL = {
+	{File = "[EN]MangaHub.lua", Name = "MangaHub", Lang = "ENG", Version = 6, NSFW = false}
+}
+for _, m in ipairs(MANUAL) do
+	m.Text = assert(readFile(SCRIPT_DIR .. "/../manual/" .. m.File), "manual/" .. m.File .. " is missing")
+	writeFile(catalogsDir .. "/" .. m.File, m.Text)
+end
+
 -- index.json for the extension manager
 local items = {}
 for _, key in ipairs(THEME_ORDER) do
 	items[#items + 1] = string.format('    {"file": %s, "name": %s, "sha": "%s"}', jsonString(THEMES[key].File), jsonString(THEMES[key].SupportName), hash(templates[key]))
+end
+for _, m in ipairs(MANUAL) do
+	items[#items + 1] = string.format('    {"file": %s, "name": %s, "lang": "%s", "version": %d, "nsfw": %s, "sha": "%s"}', jsonString(m.File), jsonString(m.Name), m.Lang, m.Version, m.NSFW and "true" or "false", hash(m.Text))
 end
 local listed, failed = 0, 0
 local perTheme = {}

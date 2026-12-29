@@ -24,6 +24,13 @@ How many catalogs each template gives, and how they did in the last test, is in
 Sites with their own custom code are skipped for now; [REPORT.md](REPORT.md) lists
 each catalog, whether its last test passed, and why skipped sites were skipped.
 
+Hand-written catalogs are in `manual/` and are copied to `parsers/` as they are
+(listed in `MANUAL` in `generator/generate.lua`):
+
+| Catalog | Why |
+| --- | --- |
+| `[EN]MangaHub.lua` | Replaces MangaHub of Creckeryop/NOBORU-parsers (same ID, so library manga keep working). The site shows only 6 pictures per chapter without JavaScript; this one finds the rest on the image server. Move this repository above NOBORU-parsers in Extensions so its MangaHub is used. |
+
 ## Use it on the Vita
 
 1. Open **Extensions** in Noboru-Mihon.
