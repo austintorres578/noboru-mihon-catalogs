@@ -1,5 +1,5 @@
 --[[
-Makes Noboru-Mihon catalogs from Keiyoushi sites that use the Madara template.
+Makes Noboru-Mihon catalogs from Keiyoushi sites that use the Madara or MangaThemesia template.
 
 Usage:
   lua generate.lua <extensions-source folder> <list of files> <output folder> [results.tsv]
@@ -20,9 +20,7 @@ if not (source and listFile and output) then
 	os.exit(1)
 end
 
-local TEMPLATE_FILE = "00_MadaraTheme.lua"
 local SCRIPT_DIR = (arg[0]:match("^(.*)[/\\][^/\\]*$") or ".")
-local TEMPLATE_PATH = SCRIPT_DIR .. "/../template/" .. TEMPLATE_FILE
 
 ---Keiyoushi language -> Noboru language code and file tag
 local LANGUAGES = {
@@ -128,6 +126,23 @@ local function kotlinString(text, name)
 		or text:match("override%s+[%w%s]-val%s+" .. name .. "[^\n]-get%(%)%s*=%s*\"([^\"\n]*)\"%s*\n")
 end
 
+---@param list table
+---@return string
+local function uniqueSorted(list)
+	table.sort(list)
+	local unique, last = {}, nil
+	for _, v in ipairs(list) do
+		if v ~= last then
+			unique[#unique + 1] = v
+		end
+		last = v
+	end
+	return table.concat(unique, ", ")
+end
+
+---Words in Kotlin that mean the site changes requests in ways catalogs can't
+local UNSAFE_WORDS = {"addInterceptor", "answerWebShield", "answerReaderChecks", "cookieJar", "headersBuilder"}
+
 ---@return table | nil settings, string | nil reason why site isn't supported
 local function readSettings(kotlin)
 	local settings = {}
@@ -146,21 +161,13 @@ local function readSettings(kotlin)
 	if kotlin:find("archivePathFromHome") then
 		unsupported[#unsupported + 1] = "archivePathFromHome"
 	end
-	for _, word in ipairs({"addInterceptor", "answerWebShield", "answerReaderChecks", "cookieJar", "headersBuilder"}) do
+	for _, word in ipairs(UNSAFE_WORDS) do
 		if kotlin:find(word, 1, true) then
 			unsupported[#unsupported + 1] = word
 		end
 	end
 	if #unsupported > 0 then
-		table.sort(unsupported)
-		local unique, last = {}, nil
-		for _, v in ipairs(unsupported) do
-			if v ~= last then
-				unique[#unique + 1] = v
-			end
-			last = v
-		end
-		return nil, "custom code: " .. table.concat(unique, ", ")
+		return nil, "custom code: " .. uniqueSorted(unsupported)
 	end
 	if kotlin:find("override[^\n]-chapterMode") then
 		local mode = kotlin:match("override[^\n]-chapterMode[^\n]-ChapterMode%.(%w+)")
@@ -203,6 +210,98 @@ local function readSettings(kotlin)
 	end
 	return settings
 end
+
+---MangaThemesia overrides that change only things Noboru doesn't show (details, dates, filters, settings, view counter)
+local THEMESIA_HARMLESS = {}
+for name in ([[
+datePattern dateFormat parseChapterDate parseUpdatedOnDate mangaDetailsParse getMangaDetails parseStatus
+seriesDetailsSelector seriesTitleSelector seriesArtistSelector seriesAuthorSelector seriesDescriptionSelector
+seriesAltNameSelector seriesGenreSelector seriesTypeSelector seriesStatusSelector seriesThumbnailSelector
+hasProjectPage projectPageString sendViewCount sendView postId
+getFilterList parseGenres statusOptions typeFilterOptions orderByFilterOptions projectFilterOptions
+fetchFilterData supportsFilterFetching getMangaByUrl supportsLatest supportsRelatedMangas getRelatedMangaList
+id versionId lang name baseUrl
+]]):gmatch("%S+") do
+	THEMESIA_HARMLESS[name] = true
+end
+
+---MangaThemesia overrides that are read as catalog settings
+local THEMESIA_SETTINGS = {
+	mangaUrlDirectory = true,
+	popularFilter = true,
+	latestFilter = true,
+	configureClient = true
+}
+
+---@return table | nil settings, string | nil reason why site isn't supported
+local function readThemesiaSettings(kotlin)
+	if kotlin:find(":%s*MangaThemesiaAlt%s*%(") then
+		return nil, "series links change (MangaThemesiaAlt)"
+	end
+	if not kotlin:find(":%s*MangaThemesia%s*%(") then
+		return nil, "doesn't extend MangaThemesia directly"
+	end
+	local settings = {}
+	local unsupported = {}
+	for line in kotlin:gmatch("override[^\n]*") do
+		local name = line:match("%f[%w]va[lr]%s+([%w_]+)") or line:match("%f[%w]fun%s+[%w_%.<>]-([%w_]+)%s*%(")
+		if name and not THEMESIA_HARMLESS[name] and not THEMESIA_SETTINGS[name] then
+			unsupported[#unsupported + 1] = name
+		end
+	end
+	for _, word in ipairs(UNSAFE_WORDS) do
+		if kotlin:find(word, 1, true) then
+			unsupported[#unsupported + 1] = word
+		end
+	end
+	for line in kotlin:gmatch("override[^\n]-configureClient[^\n]*") do
+		-- only rate limits are fine (Noboru loads one thing at a time anyway)
+		if not line:find("=%s*rateLimit%s*%(") then
+			unsupported[#unsupported + 1] = "configureClient"
+		end
+	end
+	if #unsupported > 0 then
+		return nil, "custom code: " .. uniqueSorted(unsupported)
+	end
+	if kotlin:find("override[^\n]-%f[%w]mangaUrlDirectory%f[^%w]") then
+		local value = kotlinString(kotlin, "mangaUrlDirectory")
+		if not value then
+			return nil, "mangaUrlDirectory isn't constant"
+		end
+		settings.Directory = value
+	end
+	for kotlinName, luaName in pairs({popularFilter = "PopularOrder", latestFilter = "LatestOrder"}) do
+		if kotlin:find("override[^\n]-%f[%w]" .. kotlinName .. "%f[^%w]") then
+			local value = kotlin:match("override[^\n]-%f[%w]" .. kotlinName .. "%f[^%w][^\n]-OrderByFilter%(%s*\"[^\"]*\"%s*,%s*[%w_]+%s*,%s*\"([^\"]*)\"%s*%)")
+			if not value then
+				return nil, kotlinName .. " isn't a plain order"
+			end
+			settings[luaName] = value
+		end
+	end
+	return settings
+end
+
+---Templates that have a Lua port: Keiyoushi theme name -> how catalogs are made
+local THEMES = {
+	madara = {
+		Label = "Madara",
+		File = "00_MadaraTheme.lua",
+		Global = "MadaraTheme",
+		Suffix = "_KMD",
+		SupportName = "Madara theme (support file)",
+		Read = readSettings
+	},
+	mangathemesia = {
+		Label = "MangaThemesia",
+		File = "00_MangaThemesia.lua",
+		Global = "MangaThemesia",
+		Suffix = "_KMT",
+		SupportName = "MangaThemesia theme (support file)",
+		Read = readThemesiaSettings
+	}
+}
+local THEME_ORDER = {"madara", "mangathemesia"}
 
 ---@return table extension `{Name, Version, Warning, Sources = {{Lang, BaseUrl, Name}}}`
 local function readGradle(text)
@@ -268,121 +367,157 @@ if resultsFile then
 	end
 end
 
-local template = assert(readFile(TEMPLATE_PATH), "can't read " .. TEMPLATE_PATH)
 local catalogsDir = output .. "/parsers"
 local made, skipped, usedFiles, usedIDs = {}, {}, {}, {}
+local templates = {}
+for _, key in ipairs(THEME_ORDER) do
+	local theme = THEMES[key]
+	local path = SCRIPT_DIR .. "/../template/" .. theme.File
+	templates[key] = assert(readFile(path), "can't read " .. path)
+end
 
-for _, dir in ipairs(gradles) do
-	local ext = readGradle(readFile(source .. "/" .. dir .. "/build.gradle.kts") or "")
-	if ext.Theme == "madara" then
-		local kotlin = {}
-		for _, path in ipairs(kotlinByDir[dir] or {}) do
-			kotlin[#kotlin + 1] = readFile(source .. "/" .. path) or ""
-		end
-		local settings, reason = readSettings(table.concat(kotlin, "\n"))
-		for _, src in ipairs(ext.Sources) do
-			local language = LANGUAGES[src.Lang or ""]
-			local entry = {Dir = dir, Name = ext.Name or dir:match("[^/]+$"), Lang = src.Lang or "?", BaseUrl = src.BaseUrl}
-			if not settings then
-				entry.Reason = reason
-			elseif not language then
-				entry.Reason = "language " .. tostring(src.Lang) .. " has no Noboru code"
-			elseif not src.BaseUrl or not src.BaseUrl:find("^https?://") then
-				entry.Reason = "no constant baseUrl"
+-- one theme after other, so new themes never take file names or IDs of catalogs made before
+for _, themeKey in ipairs(THEME_ORDER) do
+	local theme = THEMES[themeKey]
+	for _, dir in ipairs(gradles) do
+		local ext = readGradle(readFile(source .. "/" .. dir .. "/build.gradle.kts") or "")
+		if ext.Theme == themeKey then
+			local kotlin = {}
+			for _, path in ipairs(kotlinByDir[dir] or {}) do
+				kotlin[#kotlin + 1] = readFile(source .. "/" .. path) or ""
 			end
-			if entry.Reason then
-				skipped[#skipped + 1] = entry
-			else
-				local plain = entry.Name:gsub("%b()", ""):gsub("[^%w]", "")
-				if plain == "" then
-					plain = dir:match("[^/]+$")
+			local settings, reason = theme.Read(table.concat(kotlin, "\n"))
+			for _, src in ipairs(ext.Sources) do
+				local language = LANGUAGES[src.Lang or ""]
+				local entry = {Dir = dir, Name = ext.Name or dir:match("[^/]+$"), Lang = src.Lang or "?", BaseUrl = src.BaseUrl, Theme = theme.Label}
+				if not settings then
+					entry.Reason = reason
+				elseif not language then
+					entry.Reason = "language " .. tostring(src.Lang) .. " has no Noboru code"
+				elseif not src.BaseUrl or not src.BaseUrl:find("^https?://") then
+					entry.Reason = "no constant baseUrl"
 				end
-				local file = "[" .. language[2] .. "]" .. plain .. ".lua"
-				if usedFiles[file] then
-					file = "[" .. language[2] .. "]" .. plain .. dir:match("[^/]+$") .. ".lua"
+				if entry.Reason then
+					skipped[#skipped + 1] = entry
+				else
+					local plain = entry.Name:gsub("%b()", ""):gsub("[^%w]", "")
+					if plain == "" then
+						plain = dir:match("[^/]+$")
+					end
+					local file = "[" .. language[2] .. "]" .. plain .. ".lua"
+					if usedFiles[file] then
+						file = "[" .. language[2] .. "]" .. plain .. dir:match("[^/]+$") .. ".lua"
+					end
+					usedFiles[file] = true
+					local id = plain:upper() .. language[1] .. theme.Suffix
+					local n = 2
+					while usedIDs[id] do
+						id = plain:upper() .. language[1] .. n .. theme.Suffix
+						n = n + 1
+					end
+					usedIDs[id] = true
+					local name = entry.Name:gsub('"', "'")
+					local version = math.max(1, ext.Version)
+					local nsfw = ext.Warning == "NSFW"
+					local code = {
+						"-- Noboru-Mihon catalog made from keiyoushi/extensions-source (Apache License 2.0)",
+						"-- Source: " .. dir .. " (versionCode " .. ext.Version .. "), " .. theme.Label .. " template",
+						"-- Made by generator/generate.lua: changes here are lost when catalogs are made again",
+						"local catalog = Parser:new(" .. luaString(name) .. ", " .. luaString(src.BaseUrl:gsub("/+$", "")) .. ", " .. luaString(language[1]) .. ", " .. luaString(id) .. ", " .. version .. ")",
+						nsfw and "catalog.NSFW = true" or "catalog.NSFW = false",
+						"if not " .. theme.Global .. " then",
+						'\terror("' .. theme.File .. ' is missing, install it from the same repository", 0)',
+						"end",
+						theme.Global .. ".setup(catalog, " .. settingsCode(settings) .. ")",
+						""
+					}
+					local text = table.concat(code, "\n")
+					-- failed catalogs get no file, so adding the repository by its GitHub link hides them too
+					-- (the workflow makes all files again before testing, so they are tested every week)
+					if not (results[file] and results[file].Status == "FAIL") then
+						writeFile(catalogsDir .. "/" .. file, text)
+					end
+					entry.File, entry.Id, entry.Version, entry.NSFW, entry.Code, entry.Hash = file, id, version, nsfw, language[1], hash(text)
+					entry.Settings = settings
+					made[#made + 1] = entry
 				end
-				usedFiles[file] = true
-				local id = plain:upper() .. language[1] .. "_KMD"
-				local n = 2
-				while usedIDs[id] do
-					id = plain:upper() .. language[1] .. n .. "_KMD"
-					n = n + 1
-				end
-				usedIDs[id] = true
-				local name = entry.Name:gsub('"', "'")
-				local version = math.max(1, ext.Version)
-				local nsfw = ext.Warning == "NSFW"
-				local code = {
-					"-- Noboru-Mihon catalog made from keiyoushi/extensions-source (Apache License 2.0)",
-					"-- Source: " .. dir .. " (versionCode " .. ext.Version .. "), Madara template",
-					"-- Made by generator/generate.lua: changes here are lost when catalogs are made again",
-					"local catalog = Parser:new(" .. luaString(name) .. ", " .. luaString(src.BaseUrl:gsub("/+$", "")) .. ", " .. luaString(language[1]) .. ", " .. luaString(id) .. ", " .. version .. ")",
-					nsfw and "catalog.NSFW = true" or "catalog.NSFW = false",
-					"if not MadaraTheme then",
-					'\terror("' .. TEMPLATE_FILE .. ' is missing, install it from the same repository", 0)',
-					"end",
-					"MadaraTheme.setup(catalog, " .. settingsCode(settings) .. ")",
-					""
-				}
-				local text = table.concat(code, "\n")
-				-- failed catalogs get no file, so adding the repository by its GitHub link hides them too
-				-- (the workflow makes all files again before testing, so they are tested every week)
-				if not (results[file] and results[file].Status == "FAIL") then
-					writeFile(catalogsDir .. "/" .. file, text)
-				end
-				entry.File, entry.Id, entry.Version, entry.NSFW, entry.Code, entry.Hash = file, id, version, nsfw, language[1], hash(text)
-				entry.Settings = settings
-				made[#made + 1] = entry
 			end
 		end
 	end
 end
 
-writeFile(catalogsDir .. "/" .. TEMPLATE_FILE, template)
+for _, key in ipairs(THEME_ORDER) do
+	writeFile(catalogsDir .. "/" .. THEMES[key].File, templates[key])
+end
 
 -- index.json for the extension manager
 local items = {}
-items[#items + 1] = string.format('    {"file": %s, "name": "Madara theme (support file)", "sha": "%s"}', jsonString(TEMPLATE_FILE), hash(template))
+for _, key in ipairs(THEME_ORDER) do
+	items[#items + 1] = string.format('    {"file": %s, "name": %s, "sha": "%s"}', jsonString(THEMES[key].File), jsonString(THEMES[key].SupportName), hash(templates[key]))
+end
 local listed, failed = 0, 0
+local perTheme = {}
 for _, e in ipairs(made) do
 	local result = results[e.File]
+	local count = perTheme[e.Theme] or {Made = 0, Listed = 0, Skipped = 0}
+	perTheme[e.Theme] = count
+	count.Made = count.Made + 1
 	if result and result.Status == "FAIL" then
 		failed = failed + 1
 	else
 		listed = listed + 1
+		count.Listed = count.Listed + 1
 		items[#items + 1] = string.format('    {"file": %s, "name": %s, "lang": "%s", "version": %d, "nsfw": %s, "sha": "%s"}', jsonString(e.File), jsonString(e.Name), e.Code, e.Version, e.NSFW and "true" or "false", e.Hash)
 	end
 end
-writeFile(catalogsDir .. "/index.json", '{\n  "name": "Noboru-Mihon Catalogs (Keiyoushi Madara)",\n  "catalogs": [\n' .. table.concat(items, ",\n") .. "\n  ]\n}\n")
+for _, e in ipairs(skipped) do
+	local count = perTheme[e.Theme] or {Made = 0, Listed = 0, Skipped = 0}
+	perTheme[e.Theme] = count
+	count.Skipped = count.Skipped + 1
+end
+writeFile(catalogsDir .. "/index.json", '{\n  "name": "Noboru-Mihon Catalogs (Keiyoushi)",\n  "catalogs": [\n' .. table.concat(items, ",\n") .. "\n  ]\n}\n")
 
 -- report
 local report = {
 	"# Catalog report",
 	"",
-	"Made from the Madara sites of [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source).",
+	"Made from the Madara and MangaThemesia sites of [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source).",
 	"",
 	string.format("- Catalogs made: %d", #made),
 	string.format("- Listed in index.json: %d", listed),
 	string.format("- Left out because the last test failed: %d", failed),
 	string.format("- Sites skipped (need code the Vita template doesn't have yet): %d", #skipped),
 	"",
-	"## Catalogs",
-	"",
-	"| File | Site | Test | Note |",
+	"| Template | Catalogs made | Listed | Sites skipped |",
 	"| --- | --- | --- | --- |"
 }
+for _, key in ipairs(THEME_ORDER) do
+	local label = THEMES[key].Label
+	local count = perTheme[label] or {Made = 0, Listed = 0, Skipped = 0}
+	report[#report + 1] = string.format("| %s | %d | %d | %d |", label, count.Made, count.Listed, count.Skipped)
+end
+report[#report + 1] = ""
+report[#report + 1] = "## Catalogs"
+report[#report + 1] = ""
+report[#report + 1] = "| File | Template | Site | Test | Note |"
+report[#report + 1] = "| --- | --- | --- | --- | --- |"
 for _, e in ipairs(made) do
 	local result = results[e.File]
-	report[#report + 1] = string.format("| `%s` | %s | %s | %s |", e.File, e.BaseUrl, result and result.Status or "not tested", result and result.Note or "")
+	report[#report + 1] = string.format("| `%s` | %s | %s | %s | %s |", e.File, e.Theme, e.BaseUrl, result and result.Status or "not tested", result and result.Note or "")
 end
 report[#report + 1] = ""
 report[#report + 1] = "## Skipped sites"
 report[#report + 1] = ""
-report[#report + 1] = "| Keiyoushi folder | Language | Reason |"
-report[#report + 1] = "| --- | --- | --- |"
+report[#report + 1] = "| Keiyoushi folder | Template | Language | Reason |"
+report[#report + 1] = "| --- | --- | --- | --- |"
 for _, e in ipairs(skipped) do
-	report[#report + 1] = string.format("| `%s` | %s | %s |", e.Dir, e.Lang, e.Reason)
+	report[#report + 1] = string.format("| `%s` | %s | %s | %s |", e.Dir, e.Theme, e.Lang, e.Reason)
 end
 writeFile(output .. "/REPORT.md", table.concat(report, "\n") .. "\n")
 
 print(string.format("made %d catalogs (%d listed, %d failed tests), skipped %d sources", #made, listed, failed, #skipped))
+for _, key in ipairs(THEME_ORDER) do
+	local label = THEMES[key].Label
+	local count = perTheme[label] or {Made = 0, Listed = 0, Skipped = 0}
+	print(string.format("  %s: made %d, listed %d, skipped %d", label, count.Made, count.Listed, count.Skipped))
+end

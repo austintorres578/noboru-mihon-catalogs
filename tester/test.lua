@@ -317,8 +317,24 @@ else
 	local _ = index
 end
 
-local theme = catalogsDir .. "/00_MadaraTheme.lua"
-assert(pcall(dofile, theme))
+-- support files (templates) first, like the extension manager loads them
+do
+	local listCommand = IS_WINDOWS and ('dir /b "' .. catalogsDir:gsub("/", "\\") .. '"') or ('ls -1 "' .. catalogsDir .. '"')
+	local p = io.popen(listCommand)
+	local support = {}
+	for name in p:lines() do
+		if name:find("^00_.+%.lua$") then
+			support[#support + 1] = name
+		end
+	end
+	p:close()
+	table.sort(support)
+	assert(#support > 0, "no support files (00_*.lua) in " .. catalogsDir)
+	for _, name in ipairs(support) do
+		local ok, err = pcall(dofile, catalogsDir .. "/" .. name)
+		assert(ok, name .. ": " .. tostring(err))
+	end
+end
 
 local out = assert(io.open(resultsPath, "wb"))
 local counted = 0
