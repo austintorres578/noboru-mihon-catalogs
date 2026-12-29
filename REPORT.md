@@ -18,196 +18,196 @@ Made from the Madara, MangaThemesia and ZeistManga sites of [keiyoushi/extension
 | File | Template | Site | Test | Note |
 | --- | --- | --- | --- | --- |
 | `[DF]MangaCrazy.lua` | Madara | https://mangacrazy.net | PARTIAL | popular 25, latest 25, search 'Summer' 14, covers 25/25, chapters 116 +description, pages 17, image: HTTP 429, not an image (7 requests, 3s) |
-| `[EN]SeraphicDeviltry.lua` | Madara | https://seraphic-deviltry.com | PARTIAL | popular 25, latest 25, search 'Heartless' 1, covers 25/25, chapters 6, pages: none (8 requests, 2s) |
-| `[ES]SeraphicDeviltry.lua` | Madara | https://spanish.seraphic-deviltry.com | PASS | popular 25, latest 25, search 'These' 5, covers 25/25, chapters 11 +description, pages 37, image jpg (8 requests, 8s) |
-| `[AR]ArbxComix.lua` | Madara | https://arbxcomix.com | PASS | popular 24, latest 24, search 'صف' 16, covers 24/24, chapters 321 +description, pages 57, image webp (7 requests, 6s) |
+| `[EN]SeraphicDeviltry.lua` | Madara | https://seraphic-deviltry.com | PARTIAL | popular 25, latest 25, search 'Heartless' 1, covers 25/25, chapters 6, pages: none (8 requests, 3s) |
+| `[ES]SeraphicDeviltry.lua` | Madara | https://spanish.seraphic-deviltry.com | PASS | popular 25, latest 25, search 'These' 5, covers 25/25, chapters 11 +description, pages 37, image jpg (8 requests, 7s) |
+| `[AR]ArbxComix.lua` | Madara | https://arbxcomix.com | PASS | popular 24, latest 24, search 'صف' 16, covers 24/24, chapters 321 +description, pages 57, image webp (7 requests, 7s) |
 | `[AR]ARHentai.lua` | Madara | https://arhentai.net | PASS | popular 21 (last page), latest 21, search 'Swap' 1, covers 21/21, chapters 50 +description, pages 1, image jpg (9 requests, 9s) |
 | `[AR]DetectiveConanAr.lua` | Madara | https://manga.detectiveconanar.com | FAIL | popular: Detective Conan Ar: Cloudflare challenge (list) (1 requests, 0s) |
-| `[AR]HizoManga.lua` | Madara | https://hizomanga.net | PASS | popular 25, latest 25, search 'Your' 1, covers 25/25, chapters 81 +description, pages 3, image webp (6 requests, 9s) |
-| `[AR]MangaLionz.lua` | Madara | https://manga-lionz.org | FAIL | popular: no series (1 requests, 1s) |
-| `[AR]NijiTranslations.lua` | Madara | https://niji-translations.com | PASS | popular 25, latest 25, search 'Mage' 1, covers 25/25, chapters 189 +description, pages 6, image png (7 requests, 5s) |
-| `[EN]AllPornComicio.lua` | Madara | https://allporncomic.io | PARTIAL | popular 25, latest 25, search 'Sinful' 6, covers 25/25, chapters 25, pages: none (8 requests, 2s) |
-| `[EN]APComics.lua` | Madara | https://apcomics.org | PARTIAL | popular 25, latest 25, search 'Sinful' 5, covers 25/25, chapters 14, pages: none (8 requests, 2s) |
+| `[AR]HizoManga.lua` | Madara | https://hizomanga.net | PASS | popular 25, latest 25, search 'Your' 1, covers 25/25, chapters 81 +description, pages 3, image webp (6 requests, 11s) |
+| `[AR]MangaLionz.lua` | Madara | https://manga-lionz.org | FAIL | popular: no series (1 requests, 0s) |
+| `[AR]NijiTranslations.lua` | Madara | https://niji-translations.com | PASS | popular 25, latest 25, search 'Mage' 1, covers 25/25, chapters 189 +description, pages 6, image png (7 requests, 9s) |
+| `[EN]AllPornComicio.lua` | Madara | https://allporncomic.io | PARTIAL | popular 25, latest 25, search 'Sinful' 6, covers 25/25, chapters 25, pages: none (8 requests, 5s) |
+| `[EN]APComics.lua` | Madara | https://apcomics.org | PARTIAL | popular 25, latest 25, search 'Sinful' 5, covers 25/25, chapters 14, pages: none (8 requests, 4s) |
 | `[EN]BoratScans.lua` | Madara | https://boratscans.com | FAIL | popular: Borat Scans: Cloudflare challenge (list) (1 requests, 0s) |
 | `[EN]BrainRotComics.lua` | Madara | https://brainrotcomics.com | FAIL | popular: BrainRotComics: Cloudflare challenge (list) (1 requests, 0s) |
-| `[EN]CucumberManga.lua` | Madara | https://cucumbermanga.com | PASS | popular 25, latest 25, search 'Jinx' 3, covers 25/25, chapters 275 +description, pages 1, image jpg (7 requests, 3s) |
-| `[EN]DecadenceScans.lua` | Madara | https://reader.decadencescans.com | PASS | popular 25, latest 25, search 'Yobu' 5, covers 25/25, chapters 64 +description, pages 50, image jpg (8 requests, 3s) |
+| `[EN]CucumberManga.lua` | Madara | https://cucumbermanga.com | PASS | popular 25, latest 25, search 'Jinx' 3, covers 25/25, chapters 275 +description, pages 1, image jpg (7 requests, 5s) |
+| `[EN]DecadenceScans.lua` | Madara | https://reader.decadencescans.com | PASS | popular 25, latest 25, search 'Yobu' 5, covers 25/25, chapters 64 +description, pages 50, image jpg (8 requests, 4s) |
 | `[EN]DragonTea.lua` | Madara | https://dragontea.ink | FAIL | popular: DragonTea: Cloudflare challenge (list) (1 requests, 0s) |
-| `[EN]GalaxyDegenScans.lua` | Madara | https://gdscans.com | PASS | popular 25, latest 25, search 'Reincarnated' 12, covers 25/25, chapters 45 +description, pages 38, image webp (7 requests, 9s) |
-| `[EN]GourmetScans.lua` | Madara | https://gourmetsupremacy.com | PASS | popular 25, latest 25, search 'Time' 15, covers 25/25, chapters 123 +description, pages 1, image png (6 requests, 7s) |
+| `[EN]GalaxyDegenScans.lua` | Madara | https://gdscans.com | PASS | popular 25, latest 25, search 'Reincarnated' 12, covers 25/25, chapters 45 +description, pages 38, image webp (7 requests, 8s) |
+| `[EN]GourmetScans.lua` | Madara | https://gourmetsupremacy.com | PASS | popular 25, latest 25, search 'Time' 15, covers 25/25, chapters 123 +description, pages 1, image png (6 requests, 5s) |
 | `[EN]Hentai1io.lua` | Madara | https://hentai1.io | PASS | popular 20, latest 20, search 'Stop' 20, covers 20/20, chapters 126 +description, pages 28, image jpg (6 requests, 6s) |
-| `[EN]HentaiXComic.lua` | Madara | https://hentaixcomic.com | PASS | popular 16, latest 16, search 'Boruto' 16, covers 16/16, chapters 5, pages 16, image webp (7 requests, 5s) |
+| `[EN]HentaiXComic.lua` | Madara | https://hentaixcomic.com | PASS | popular 16, latest 16, search 'Boruto' 16, covers 16/16, chapters 5, pages 16, image webp (7 requests, 6s) |
 | `[EN]HentaiXDickgirl.lua` | Madara | https://hentaixdickgirl.com | PASS | popular 16, latest 16, search 'Anya' 4, covers 16/16, chapters 1, pages 7, image webp (6 requests, 4s) |
 | `[EN]HentaiXYuri.lua` | Madara | https://hentaixyuri.com | PASS | popular 16, latest 16, search 'Yuri' 0, covers 16/16, chapters 9, pages 54, image webp (7 requests, 3s) |
 | `[EN]HM2D.lua` | Madara | https://doujindistrict.com | PASS | popular 25, latest 25, search 'Ponpharse' 1, covers 25/25, chapters 12 +description, pages 18, image jpg (7 requests, 8s) |
 | `[EN]HunlightComics.lua` | Madara | https://hunlightcomics.com | PASS | popular 25, latest 25, search 'Reincarnated' 6, covers 25/25, chapters 26 +description, pages 22, image jpg (7 requests, 5s) |
 | `[EN]KaliScanorg.lua` | Madara | https://kaliscan.org | FAIL | popular: no series (1 requests, 0s) |
-| `[EN]KSGroupScans.lua` | Madara | https://ksgroupscans.com | PASS | popular 25, latest 25, search 'Hell' 1, covers 25/25, chapters 138 +description, pages 16, image jpg (7 requests, 5s) |
+| `[EN]KSGroupScans.lua` | Madara | https://ksgroupscans.com | PASS | popular 25, latest 25, search 'Hell' 1, covers 25/25, chapters 138 +description, pages 16, image jpg (7 requests, 6s) |
 | `[EN]LHTranslation.lua` | Madara | https://lhtranslation.net | FAIL | popular: LHTranslation: empty response (list) (1 requests, 0s) |
-| `[EN]LilyManga.lua` | Madara | https://lilymanga.net | PASS | popular 12, latest 12, search 'Real' 12, covers 12/12, chapters 26 +description, pages 14, image webp (7 requests, 8s) |
-| `[EN]LinkManga.lua` | Madara | https://linkmanga.com | PARTIAL | popular 25, latest 25, search 'Lazy' 19, covers 25/25, chapters: LinkManga: Cloudflare challenge (chapters) (6 requests, 2s) |
+| `[EN]LilyManga.lua` | Madara | https://lilymanga.net | PASS | popular 12, latest 12, search 'Real' 12, covers 12/12, chapters 26 +description, pages 14, image webp (7 requests, 7s) |
+| `[EN]LinkManga.lua` | Madara | https://linkmanga.com | PARTIAL | popular 25, latest 25, search 'Magic' 25, covers 24/25, chapters: LinkManga: Cloudflare challenge (chapters) (6 requests, 2s) |
 | `[EN]LovesjaneScans.lua` | Madara | https://lovesjane.site | PASS | popular 5 (last page), latest 5, search 'Miyeon' 1, covers 5/5, chapters 22 +description, pages 5, image jpg (8 requests, 8s) |
 | `[EN]Manga18Free.lua` | Madara | https://manga18free.com | FAIL | popular: Manga18Free: empty response (list) (1 requests, 15s) |
 | `[EN]Manga18x.lua` | Madara | https://manga18x.net | PARTIAL | popular 25, latest 25, search 'What' 25, covers 25/25, chapters 110 +description, pages 107, image: HTTP 200, not an image (7 requests, 4s) |
-| `[EN]MangaEclipse.lua` | Madara | https://mangaeclipse.com | PASS | popular 17 (last page), latest 17, search 'Great' 2, covers 17/17, chapters 57 +description, pages 29, image jpg (6 requests, 5s) |
-| `[EN]Mangaforfreecom.lua` | Madara | https://mangaforfree.com | PASS | popular 20, latest 20, search 'Stop' 16, covers 20/20, chapters 130 +description, pages 21, image jpg (8 requests, 6s) |
-| `[EN]Eggplants.lua` | Madara | https://eggplants.net | PASS | popular 10, latest 10, search 'Jinx' 4, covers 10/10, chapters 275 +description, pages 23, image jpg (7 requests, 6s) |
-| `[EN]MangaManiacs.lua` | Madara | https://mangamaniacs.org | PASS | popular 25, latest 25, search 'Virtue' 1, covers 25/25, chapters 61 +description, pages 33, image jpg (6 requests, 3s) |
+| `[EN]MangaEclipse.lua` | Madara | https://mangaeclipse.com | PASS | popular 17 (last page), latest 17, search 'Great' 2, covers 17/17, chapters 57 +description, pages 29, image jpg (6 requests, 4s) |
+| `[EN]Mangaforfreecom.lua` | Madara | https://mangaforfree.com | PASS | popular 20, latest 20, search 'Stop' 16, covers 20/20, chapters 130 +description, pages 21, image jpg (8 requests, 4s) |
+| `[EN]Eggplants.lua` | Madara | https://eggplants.net | PASS | popular 10, latest 10, search 'Jinx' 4, covers 10/10, chapters 275 +description, pages 23, image jpg (7 requests, 5s) |
+| `[EN]MangaManiacs.lua` | Madara | https://mangamaniacs.org | PASS | popular 25, latest 25, search 'Virtue' 1, covers 25/25, chapters 61 +description, pages 33, image jpg (6 requests, 2s) |
 | `[EN]MangaOwlio.lua` | Madara | https://mangaowl.io | PASS | popular 25, latest 25, search 'Dark' 25, covers 23/25, chapters 325 +description, pages 10, image jpg (7 requests, 12s) |
 | `[EN]MangaParktv.lua` | Madara | https://mangapark.tv | PASS | popular 25, latest 25, search 'Jinx' 1, covers 25/25, chapters 217 +description, pages 8, image jpg (7 requests, 5s) |
 | `[EN]MangaReadorg.lua` | Madara | https://www.mangaread.org | PASS | popular 25, latest 25, search 'Martial' 25, covers 25/25, chapters 3864 +description, pages 13, image jpg (7 requests, 4s) |
-| `[EN]Mangasushi.lua` | Madara | https://mangasushi.org | PASS | popular 25, latest 25, search 'Lonely' 1, covers 25/25, chapters 345 +description, pages 15, image jpg (7 requests, 4s) |
-| `[EN]ManhuaHot.lua` | Madara | https://manhuahot.com | PASS | popular 10, latest 10, search 'Deliverance' 1, covers 10/10, chapters 445 +description, pages 8, image jpg (6 requests, 6s) |
-| `[EN]Manhwa18today.lua` | Madara | https://www.manhwa18.today | FAIL | popular: Manhwa18.today: Cloudflare challenge (list) (1 requests, 0s) |
-| `[EN]Manhwa68.lua` | Madara | https://manhwa68.com | FAIL | popular: no series (1 requests, 0s) |
-| `[EN]ManhwaComics.lua` | Madara | https://manhwacomics.com | PARTIAL | popular 25, latest 25, search 'Manager' 25, covers 25/25, chapters 8, pages: none (8 requests, 2s) |
-| `[EN]ManhwaDen.lua` | Madara | https://www.manhwaden.com | PASS | popular 10, latest 10, search 'Jinx' 5, covers 10/10, chapters 52 +description, pages 51, image webp (7 requests, 5s) |
+| `[EN]Mangasushi.lua` | Madara | https://mangasushi.org | PASS | popular 25, latest 25, search 'Lonely' 1, covers 25/25, chapters 345 +description, pages 15, image jpg (7 requests, 6s) |
+| `[EN]ManhuaHot.lua` | Madara | https://manhuahot.com | PASS | popular 10, latest 10, search 'Deliverance' 1, covers 10/10, chapters 445 +description, pages 8, image jpg (6 requests, 4s) |
+| `[EN]Manhwa18today.lua` | Madara | https://www.manhwa18.today | FAIL | popular: Manhwa18.today: Cloudflare challenge (list) (1 requests, 1s) |
+| `[EN]Manhwa68.lua` | Madara | https://manhwa68.com | FAIL | popular: no series (1 requests, 1s) |
+| `[EN]ManhwaComics.lua` | Madara | https://manhwacomics.com | PARTIAL | popular 25, latest 25, search 'Manager' 25, covers 25/25, chapters 8, pages: none (8 requests, 6s) |
+| `[EN]ManhwaDen.lua` | Madara | https://www.manhwaden.com | PASS | popular 10, latest 10, search 'Jinx' 5, covers 10/10, chapters 52 +description, pages 51, image webp (7 requests, 6s) |
 | `[EN]ManhwaHubto.lua` | Madara | https://manhwahub.to | PASS | popular 25, latest 25, search 'Banged' 2, covers 25/25, chapters 28 +description, pages 13, image webp (6 requests, 2s) |
-| `[EN]ManhwaReads.lua` | Madara | https://manhwareads.com | PASS | popular 25, latest 25, search 'Little' 2, covers 25/25, chapters 343 +description, pages 16, image jpg (9 requests, 6s) |
-| `[EN]Manhwatop.lua` | Madara | https://manhwatop.com | PARTIAL | popular 25, latest 25, search 'Martial' 25, covers 25/25, chapters 3869 +description, pages 12, image: HTTP 521, not an image (7 requests, 8s) |
-| `[EN]OctopusManga.lua` | Madara | https://octopusmanga.com | PASS | popular 25, latest 25, search 'Jinx' 3, covers 25/25, chapters 275 +description, pages 1, image jpg (7 requests, 5s) |
+| `[EN]ManhwaReads.lua` | Madara | https://manhwareads.com | PASS | popular 25, latest 25, search 'Little' 2, covers 25/25, chapters 343 +description, pages 16, image jpg (9 requests, 5s) |
+| `[EN]Manhwatop.lua` | Madara | https://manhwatop.com | PARTIAL | popular 25, latest 25, search 'Martial' 25, covers 25/25, chapters 3869 +description, pages 12, image: HTTP 521, not an image (7 requests, 7s) |
+| `[EN]OctopusManga.lua` | Madara | https://octopusmanga.com | PASS | popular 25, latest 25, search 'Jinx' 3, covers 25/25, chapters 275 +description, pages 1, image jpg (7 requests, 4s) |
 | `[EN]Orchisasia.lua` | Madara | https://www.orchisasia.org | PASS | popular 25, latest 25, search 'DEAR' 16, covers 25/25, chapters 166 +description, pages 5, image jpg (6 requests, 3s) |
-| `[EN]Paritehaber.lua` | Madara | https://www.paritehaber.com | PASS | popular 25, latest 25, search 'DEAR' 11, covers 25/25, chapters 164 +description, pages 5, image jpg (6 requests, 5s) |
-| `[EN]Petrotechsociety.lua` | Madara | https://www.petrotechsociety.org | FAIL | popular: Petrotechsociety: empty response (list) (1 requests, 1s) |
-| `[EN]Pornhwaz.lua` | Madara | https://www.pornhwaz.com | PASS | popular 25, latest 25, search 'Moby' 2, covers 25/25, chapters 119 +description, pages 12, image webp (6 requests, 2s) |
-| `[EN]SleepyTranslations.lua` | Madara | https://sleepytranslations.com | PASS | popular 6 (last page), latest 6, search 'Highness' 1, covers 6/6, chapters 63 +description, pages 3, image png (7 requests, 6s) |
-| `[EN]ToonGod.lua` | Madara | https://www.toongod.org | FAIL | popular: ToonGod: Cloudflare challenge (list) (1 requests, 0s) |
-| `[EN]Toonizy.lua` | Madara | https://toonizy.com | PASS | popular 25, latest 25, search 'Stepmom' 3, covers 25/25, chapters 52 +description, pages 43, image jpg (7 requests, 18s) |
+| `[EN]Paritehaber.lua` | Madara | https://www.paritehaber.com | PASS | popular 25, latest 25, search 'DEAR' 11, covers 25/25, chapters 164 +description, pages 5, image jpg (6 requests, 4s) |
+| `[EN]Petrotechsociety.lua` | Madara | https://www.petrotechsociety.org | FAIL | popular: Petrotechsociety: empty response (list) (1 requests, 0s) |
+| `[EN]Pornhwaz.lua` | Madara | https://www.pornhwaz.com | PASS | popular 25, latest 25, search 'Moby' 2, covers 25/25, chapters 119 +description, pages 12, image webp (6 requests, 3s) |
+| `[EN]SleepyTranslations.lua` | Madara | https://sleepytranslations.com | PASS | popular 6 (last page), latest 6, search 'Highness' 1, covers 6/6, chapters 63 +description, pages 3, image png (7 requests, 5s) |
+| `[EN]ToonGod.lua` | Madara | https://www.toongod.org | FAIL | popular: ToonGod: Cloudflare challenge (list) (1 requests, 1s) |
+| `[EN]Toonizy.lua` | Madara | https://toonizy.com | PASS | popular 25, latest 25, search 'Stepmom' 3, covers 25/25, chapters 52 +description, pages 43, image jpg (7 requests, 19s) |
 | `[EN]TopManhua.lua` | Madara | https://mangatop.org | PASS | popular 25, latest 25, search 'Martial' 25, covers 25/25, chapters 1800, pages 12, image webp (66 requests, 35s) |
-| `[EN]TritiniaScans.lua` | Madara | https://tritinia.org | PASS | popular 25, latest 25, search 'Back' 9, covers 25/25, chapters 212 +description, pages 16, image png (7 requests, 3s) |
+| `[EN]TritiniaScans.lua` | Madara | https://tritinia.org | PASS | popular 25, latest 25, search 'Back' 9, covers 25/25, chapters 212 +description, pages 16, image png (7 requests, 4s) |
 | `[EN]KokoMangas.lua` | Madara | https://kokomangas.com | PASS | popular 25, latest 25, search 'Isekai' 11, covers 25/25, chapters 19 +description, pages 13, image webp (7 requests, 4s) |
 | `[EN]WebtoonScan.lua` | Madara | https://webtoonscan.org | PASS | popular 25, latest 25, search 'Girlfriend' 25, covers 25/25, chapters 54 +description, pages 9, image jpg (7 requests, 3s) |
 | `[EN]YaoiScan.lua` | Madara | https://yaoiscan.com | FAIL | popular: YaoiScan: Cloudflare challenge (list) (1 requests, 0s) |
-| `[ES]ApollComics.lua` | Madara | https://apollcomics.es | PARTIAL | popular 25, latest 25, search 'Dos' 25, covers 24/25, chapters 50 +description, pages 29, image: HTTP 403, not an image (6 requests, 5s) |
-| `[ES]HadesnoFansub.lua` | Madara | https://lectorhades.latamtoon.com | PASS | popular 25, latest 25, search 'Antiguo' 10, covers 25/25, chapters 540 +description, pages 22, image jpg (7 requests, 11s) |
-| `[ES]HouseOfOtakus.lua` | Madara | https://houseofotakusv2.xyz | PASS | popular 25, latest 25, search 'nico' 4, covers 25/25, chapters 165 +description, pages 20, image webp (7 requests, 12s) |
+| `[ES]ApollComics.lua` | Madara | https://apollcomics.es | PARTIAL | popular 25, latest 25, search 'Dos' 25, covers 25/25, chapters 50 +description, pages 29, image: HTTP 403, not an image (6 requests, 4s) |
+| `[ES]HadesnoFansub.lua` | Madara | https://lectorhades.latamtoon.com | PASS | popular 25, latest 25, search 'Antiguo' 10, covers 25/25, chapters 540 +description, pages 22, image jpg (7 requests, 10s) |
+| `[ES]HouseOfOtakus.lua` | Madara | https://houseofotakusv2.xyz | PASS | popular 25, latest 25, search 'nico' 4, covers 25/25, chapters 165 +description, pages 20, image webp (7 requests, 8s) |
 | `[ES]InventarioOculto.lua` | Madara | https://inventariooculto.com | PASS | popular 12, latest 12, search 'Jujutsu' 8, covers 12/12, chapters 29 +description, pages 4, image png (7 requests, 4s) |
 | `[ES]KazokuDen.lua` | Madara | https://www.kazokuden.com | FAIL | popular: Kazoku Den: empty response (list) (1 requests, 0s) |
 | `[ES]Marmota.lua` | Madara | https://marmota.me | PASS | popular 25, latest 25, search 'Absolute' 16, covers 25/25, chapters 27 +description, pages 32, image jpg (7 requests, 4s) |
-| `[ES]MonopolyScan.lua` | Madara | https://monopolymanhua.com | PARTIAL | popular 25, latest 25, search 'Todo' 16, covers 25/25, chapters 130 +description, pages 9, image avif (7 requests, 8s) |
+| `[ES]MonopolyScan.lua` | Madara | https://monopolymanhua.com | PARTIAL | popular 25, latest 25, search 'Todo' 16, covers 25/25, chapters 130 +description, pages 9, image avif (7 requests, 7s) |
 | `[ES]MundoManhwa.lua` | Madara | https://mundomanhwa.com | PARTIAL | popular 25, latest 25, search 'Mi' 25, covers 25/25, chapters 141 +description, pages 81, image: HTTP 0, not an image (7 requests, 5s) |
 | `[ES]Toones.lua` | Madara | https://toon-es.com | FAIL | popular: Toon-es: Cloudflare challenge (list) (1 requests, 0s) |
-| `[ES]VerManhwas.lua` | Madara | https://vermanhwa.com | FAIL | popular: Ver Manhwas: Cloudflare challenge (list) (1 requests, 0s) |
-| `[ES]YuriOnline.lua` | Madara | https://yuri-online.com | PARTIAL | popular 25, latest 25, search 'Muchi' 2, covers 25/25, chapters: none (9 requests, 6s) |
-| `[FR]HentaiZone.lua` | Madara | https://hentaizone.xyz | PARTIAL | popular 25, latest 25, search 'Stepmother' 3, covers 25/25, chapters: HentaiZone: Cloudflare challenge (chapters) (6 requests, 25s) |
-| `[FR]PantheonScan.lua` | Madara | https://pantheon-scan.com | PARTIAL | popular 12, latest 12, search 'Solo' 3, covers 12/12, chapters: none (9 requests, 12s) |
+| `[ES]VerManhwas.lua` | Madara | https://vermanhwa.com | FAIL | popular: Ver Manhwas: Cloudflare challenge (list) (1 requests, 1s) |
+| `[ES]YuriOnline.lua` | Madara | https://yuri-online.com | PARTIAL | popular 25, latest 25, search 'Natteru' 1, covers 25/25, chapters: none (9 requests, 3s) |
+| `[FR]HentaiZone.lua` | Madara | https://hentaizone.xyz | PARTIAL | popular 25, latest 25, search 'Stepmother' 3, covers 25/25, chapters: HentaiZone: Cloudflare challenge (chapters) (6 requests, 37s) |
+| `[FR]PantheonScan.lua` | Madara | https://pantheon-scan.com | PARTIAL | popular 12, latest 12, search 'Solo' 3, covers 12/12, chapters: none (9 requests, 30s) |
 | `[FR]ToonFR.lua` | Madara | https://toonfr.com | FAIL | popular: Toon FR: Cloudflare challenge (list) (1 requests, 0s) |
-| `[ID]KlikManga.lua` | Madara | https://klikmanga.org | FAIL | popular: no series (1 requests, 1s) |
-| `[IT]AnimeShinigami.lua` | Madara | https://www.animeshinigami.com | PASS | popular 11 (last page), latest 11, search 'Nano' 1, covers 11/11, chapters 323, pages 10, image jpg (7 requests, 7s) |
-| `[JP]Kmansin09.lua` | Madara | https://kmansin09.top | PARTIAL | popular 10, latest 10, search '俺だけレベルアップな件' 3, covers 10/10, chapters 217 +description, pages 17, image: HTTP 0, not an image (7 requests, 6s) |
-| `[BR]ArthurScan.lua` | Madara | https://arthurscan.xyz | PASS | popular 20 (last page), latest 20, search 'Randomly' 1, covers 20/20, chapters 296 +description, pages 15, image webp (7 requests, 7s) |
-| `[BR]BorutoExplorer.lua` | Madara | https://leitor.borutoexplorer.com.br | PARTIAL | popular 12 (last page), latest 12, search 'Boruto' 5, covers 12/12, chapters: none (6 requests, 1s) |
-| `[BR]CafcomYaoi.lua` | Madara | https://cafecomyaoi.com.br | PARTIAL | popular 25, latest 25, search 'Colheita' 1, covers 25/25, chapters 80, pages: none (8 requests, 4s) |
+| `[ID]KlikManga.lua` | Madara | https://klikmanga.org | FAIL | popular: no series (1 requests, 2s) |
+| `[IT]AnimeShinigami.lua` | Madara | https://www.animeshinigami.com | PASS | popular 11 (last page), latest 11, search 'Nano' 1, covers 11/11, chapters 323, pages 10, image jpg (7 requests, 6s) |
+| `[JP]Kmansin09.lua` | Madara | https://kmansin09.top | PARTIAL | popular 10, latest 10, search '俺だけレベルアップな件' 3, covers 10/10, chapters 217 +description, pages 17, image: HTTP 0, not an image (7 requests, 5s) |
+| `[BR]ArthurScan.lua` | Madara | https://arthurscan.xyz | PASS | popular 20 (last page), latest 20, search 'Randomly' 1, covers 20/20, chapters 296 +description, pages 15, image webp (7 requests, 6s) |
+| `[BR]BorutoExplorer.lua` | Madara | https://leitor.borutoexplorer.com.br | PARTIAL | popular 12 (last page), latest 12, search 'Boruto' 5, covers 12/12, chapters: none (6 requests, 3s) |
+| `[BR]CafcomYaoi.lua` | Madara | https://cafecomyaoi.com.br | PARTIAL | popular 25, latest 25, search 'Colheita' 1, covers 25/25, chapters 80, pages: none (8 requests, 7s) |
 | `[BR]CovenScan.lua` | Madara | https://covendasbruxonas.com | PASS | popular 14, latest 14, search 'Rebirth' 1, covers 14/14, chapters 19 +description, pages 7, image jpg (7 requests, 5s) |
-| `[BR]EuphoriaScan.lua` | Madara | https://euphoriascan.com | PARTIAL | popular 25, latest 25, search 'Sedu' 1, covers 25/25, chapters 58, pages: none (8 requests, 1s) |
-| `[BR]FlowerManganet.lua` | Madara | https://flowermangas.net | PARTIAL | popular 25, latest 25, search 'grimas' 18, covers 25/25, chapters: FlowerManga.net: Cloudflare challenge (chapters) (9 requests, 4s) |
-| `[BR]HentaiTeca.lua` | Madara | https://hentaiteca.online | PASS | popular 25, latest 25, search 'Minha' 25, covers 25/25, chapters 6, pages 73, image jpg (7 requests, 3s) |
-| `[BR]Inkapk.lua` | Madara | https://inka.noveltraduz.com | PASS | popular 25, latest 25, search 'Supervisor' 2, covers 25/25, chapters 137, pages 3, image jpg (7 requests, 14s) |
-| `[BR]KamiSamaExplorer.lua` | Madara | https://leitor.kamisama.com.br | PASS | popular 25, latest 25, search 'Dragon' 22, covers 24/25, chapters 104 +description, pages 49, image jpg (8 requests, 9s) |
+| `[BR]EuphoriaScan.lua` | Madara | https://euphoriascan.com | PARTIAL | popular 25, latest 25, search 'Sedu' 1, covers 25/25, chapters 58, pages: none (8 requests, 3s) |
+| `[BR]FlowerManganet.lua` | Madara | https://flowermangas.net | PARTIAL | popular 25, latest 25, search 'grimas' 18, covers 25/25, chapters: FlowerManga.net: Cloudflare challenge (chapters) (9 requests, 2s) |
+| `[BR]HentaiTeca.lua` | Madara | https://hentaiteca.online | PASS | popular 25, latest 25, search 'Minha' 25, covers 25/25, chapters 6, pages 73, image jpg (7 requests, 8s) |
+| `[BR]Inkapk.lua` | Madara | https://inka.noveltraduz.com | PASS | popular 25, latest 25, search 'Supervisor' 2, covers 25/25, chapters 137, pages 3, image jpg (7 requests, 12s) |
+| `[BR]KamiSamaExplorer.lua` | Madara | https://leitor.kamisama.com.br | PASS | popular 25, latest 25, search 'Dragon' 22, covers 24/25, chapters 104 +description, pages 49, image jpg (8 requests, 8s) |
 | `[BR]MiniTwoScan.lua` | Madara | https://minitwoscan.com | FAIL | popular: MiniTwo Scan: Cloudflare challenge (list) (1 requests, 0s) |
-| `[BR]MRTenzus.lua` | Madara | https://mrtenzus.com | PARTIAL | popular 25, latest 25, search 'Namorado' 6, covers 25/25, chapters 4, pages: none (8 requests, 2s) |
-| `[BR]NebulosaScan.lua` | Madara | https://nebulosascan.com | PARTIAL | popular 25, latest 25, search 'reencarna' 2, covers 25/25, chapters 73, pages: none (8 requests, 2s) |
-| `[BR]NinjaScan.lua` | Madara | https://ninjacomics.xyz | FAIL | popular: no series (1 requests, 0s) |
+| `[BR]MRTenzus.lua` | Madara | https://mrtenzus.com | PARTIAL | popular 25, latest 25, search 'Namorado' 6, covers 25/25, chapters 4, pages: none (8 requests, 4s) |
+| `[BR]NebulosaScan.lua` | Madara | https://nebulosascan.com | PARTIAL | popular 25, latest 25, search 'reencarna' 2, covers 25/25, chapters 73, pages: none (8 requests, 4s) |
+| `[BR]NinjaScan.lua` | Madara | https://ninjacomics.xyz | FAIL | popular: no series (1 requests, 1s) |
 | `[BR]NocturneSummer.lua` | Madara | https://nocfsb.com | FAIL | popular: Nocturne Summer: Cloudflare challenge (list) (1 requests, 0s) |
 | `[BR]PinkSeaUnicorn.lua` | Madara | https://psunicorn.com | FAIL | popular: Pink Sea Unicorn: empty response (list) (1 requests, 0s) |
-| `[BR]TankouHentai.lua` | Madara | https://tankouhentai.com | PASS | popular 12, latest 12, search 'Rankou' 2, covers 12/12, chapters 6, pages 25, image webp (7 requests, 5s) |
+| `[BR]TankouHentai.lua` | Madara | https://tankouhentai.com | PASS | popular 12, latest 12, search 'Rankou' 2, covers 12/12, chapters 6, pages 25, image webp (7 requests, 4s) |
 | `[BR]TiaManhwa.lua` | Madara | https://tiamanhwa.com | PASS | popular 18, latest 18, search 'Plano' 11, covers 18/18, chapters 105 +description, pages 12, image webp (6 requests, 5s) |
 | `[TH]Cat300.lua` | Madara | https://cat-300.com | PASS | popular 25, latest 25, search 'Silent' 25, covers 25/25, chapters 162, pages 116, image jpg (6 requests, 11s) |
 | `[TH]DoujinxH.lua` | Madara | https://doujinx-h.com | PASS | popular 25, latest 25, search 'Secret' 25, covers 25/25, chapters 325 +description, pages 60, image jpg (7 requests, 5s) |
-| `[TH]DoujinZa.lua` | Madara | https://doujinza.com | PASS | popular 25, latest 25, search 'Sister' 25, covers 25/25, chapters 160 +description, pages 15, image jpg (6 requests, 5s) |
+| `[TH]DoujinZa.lua` | Madara | https://doujinza.com | PASS | popular 25, latest 25, search 'Sister' 25, covers 25/25, chapters 160 +description, pages 15, image jpg (6 requests, 6s) |
 | `[TH]MangaSuper.lua` | Madara | https://mangasuper.com | FAIL | popular: MangaSuper: Cloudflare challenge (list) (1 requests, 0s) |
-| `[TR]Anikiga.lua` | Madara | https://anikiga.com | PASS | popular 14 (last page), latest 14, search 'Classmate' 1, covers 14/14, chapters 53 +description, pages 10, image jpg (7 requests, 6s) |
-| `[TR]DiamondFansub.lua` | Madara | https://diamondfansub.com | PASS | popular 6 (last page), latest 6, search 'Patron' 1, covers 6/6, chapters 178 +description, pages 1, image png (7 requests, 4s) |
+| `[TR]Anikiga.lua` | Madara | https://anikiga.com | PASS | popular 14 (last page), latest 14, search 'Classmate' 1, covers 14/14, chapters 53 +description, pages 10, image jpg (7 requests, 4s) |
+| `[TR]DiamondFansub.lua` | Madara | https://diamondfansub.com | PASS | popular 6 (last page), latest 6, search 'Patron' 1, covers 6/6, chapters 178 +description, pages 1, image png (7 requests, 3s) |
 | `[TR]MangaWOW.lua` | Madara | https://mangawow.org | FAIL | popular: no series (1 requests, 1s) |
-| `[TR]OutcatsScans.lua` | Madara | https://outcatscans.net | PARTIAL | popular 14 (last page), latest 14, search 'Kanl' 1, covers 14/14, chapters 44 +description, pages: Outcats Scans: chapter needs an account on the site (7 requests, 7s) |
-| `[TR]TarotScans.lua` | Madara | https://www.tarotscans.com | PASS | popular 25, latest 25, search 'Actually' 25, covers 25/25, chapters 495 +description, pages 9, image webp (7 requests, 5s) |
-| `[TR]TonizuToon.lua` | Madara | https://tonizu.top | PARTIAL | popular 11 (last page), latest 11, search 'Hareket' 2, covers 11/11, chapters 55, pages: none (8 requests, 2s) |
-| `[TR]TortugaCeviri.lua` | Madara | https://tortugaceviri.com | PASS | popular 25, latest 25, search 'Berserk' 1, covers 25/25, chapters 403 +description, pages 24, image jpg (6 requests, 6s) |
-| `[TR]TrkeMangaOku.lua` | Madara | https://trmangaoku.com | PASS | popular 25, latest 25, search 'Blue' 2, covers 25/25, chapters 305 +description, pages 20, image webp (7 requests, 10s) |
+| `[TR]OutcatsScans.lua` | Madara | https://outcatscans.net | PARTIAL | popular 14 (last page), latest 14, search 'Kanl' 1, covers 14/14, chapters 44 +description, pages: Outcats Scans: chapter needs an account on the site (7 requests, 8s) |
+| `[TR]TarotScans.lua` | Madara | https://www.tarotscans.com | PASS | popular 25, latest 25, search 'Actually' 25, covers 25/25, chapters 495 +description, pages 9, image webp (7 requests, 6s) |
+| `[TR]TonizuToon.lua` | Madara | https://tonizu.top | PARTIAL | popular 11 (last page), latest 11, search 'Hareket' 2, covers 11/11, chapters 55, pages: none (8 requests, 3s) |
+| `[TR]TortugaCeviri.lua` | Madara | https://tortugaceviri.com | PASS | popular 25, latest 25, search 'Berserk' 1, covers 25/25, chapters 403 +description, pages 24, image jpg (6 requests, 5s) |
+| `[TR]TrkeMangaOku.lua` | Madara | https://trmangaoku.com | PASS | popular 25, latest 25, search 'Blue' 2, covers 25/25, chapters 305 +description, pages 20, image webp (7 requests, 7s) |
 | `[TR]Webtoonia.lua` | Madara | https://webtoonia.fun | PASS | popular 25, latest 25, search 'Aşk' 21, covers 25/25, chapters 20 +description, pages 36, image jpg (7 requests, 5s) |
 | `[TR]YaoiMangaOku.lua` | Madara | https://yaoimangaoku.net | FAIL | popular: Yaoi Manga Oku: empty response (list) (1 requests, 0s) |
-| `[VI]RoadsTeam.lua` | Madara | https://nhaduong.com | PASS | popular 18, latest 18, search 'NGUY' 18, covers 18/18, chapters 17 +description, pages 33, image jpg (7 requests, 2s) |
-| `[VI]RaHpChanhDy.lua` | Madara | https://ruahapchanhday2.com | PASS | popular 25, latest 25, search 'Ướt' 25, covers 25/25, chapters 6, pages 22, image jpg (6 requests, 12s) |
+| `[VI]RoadsTeam.lua` | Madara | https://nhaduong.com | PASS | popular 18, latest 18, search 'NGUY' 18, covers 18/18, chapters 17 +description, pages 33, image jpg (7 requests, 3s) |
+| `[VI]RaHpChanhDy.lua` | Madara | https://ruahapchanhday2.com | PASS | popular 25, latest 25, search 'Ướt' 25, covers 25/25, chapters 6, pages 22, image jpg (6 requests, 14s) |
 | `[VI]Truyentranhdammy.lua` | Madara | https://truyentranhdammy.site | PASS | popular 22 (last page), latest 22, search 'SA' 18, covers 22/22, chapters 2 +description, pages 36, image webp (7 requests, 6s) |
-| `[AR]Arabtaku.lua` | MangaThemesia | https://arabtaku.com | PASS | popular 30, latest 30, search 'Moby' 1, covers 30/30, chapters 112 +description, pages 12, image webp (6 requests, 3s) |
-| `[EN]AkazaScans.lua` | MangaThemesia | https://akazascans.org | PASS | popular 20, latest 20, search 'Shadow' 1, covers 20/20, chapters 18 +description, pages 18, image webp (6 requests, 4s) |
+| `[AR]Arabtaku.lua` | MangaThemesia | https://arabtaku.com | PASS | popular 30, latest 30, search 'Moby' 1, covers 30/30, chapters 112 +description, pages 12, image webp (6 requests, 2s) |
+| `[EN]AkazaScans.lua` | MangaThemesia | https://akazascans.org | PASS | popular 20, latest 20, search 'Shadow' 1, covers 20/20, chapters 18 +description, pages 18, image webp (6 requests, 3s) |
 | `[EN]AsterScans.lua` | MangaThemesia | https://asterscans.com | PASS | popular 20, latest 20, search 'husband' 2, covers 20/20, chapters 15 +description, pages 8, image jpg (6 requests, 3s) |
-| `[EN]ScytheScans.lua` | MangaThemesia | https://scythescans.com | PASS | popular 20, latest 20, search 'Hero' 5, covers 20/20, chapters 303 +description, pages 16, image jpg (6 requests, 5s) |
-| `[EN]HentaiDeck.lua` | MangaThemesia | https://hentaideck.com | PASS | popular 20, latest 20, search 'Someone' 18, covers 20/20, chapters 87 +description, pages 27, image jpg (6 requests, 6s) |
-| `[EN]HentaiDesi.lua` | MangaThemesia | https://hentaidesi.com | PASS | popular 30, latest 30, search 'Teach' 30, covers 30/30, chapters 21 +description, pages 16, image jpg (6 requests, 8s) |
+| `[EN]ScytheScans.lua` | MangaThemesia | https://scythescans.com | PASS | popular 20, latest 20, search 'Hero' 5, covers 20/20, chapters 303 +description, pages 16, image jpg (6 requests, 4s) |
+| `[EN]HentaiDeck.lua` | MangaThemesia | https://hentaideck.com | PASS | popular 20, latest 20, search 'Someone' 18, covers 20/20, chapters 87 +description, pages 27, image jpg (6 requests, 5s) |
+| `[EN]HentaiDesi.lua` | MangaThemesia | https://hentaidesi.com | PASS | popular 30, latest 30, search 'Teach' 30, covers 30/30, chapters 21 +description, pages 16, image jpg (6 requests, 7s) |
 | `[EN]KingofShojo.lua` | MangaThemesia | https://kingofshojo.com | PASS | popular 40, latest 40, search 'Tears' 40, covers 40/40, chapters 134 +description, pages 9, image jpg (6 requests, 4s) |
 | `[EN]LagoonScans.lua` | MangaThemesia | https://lagoonscans.net | PASS | popular 20, latest 20, search 'Star' 20, covers 20/20, chapters 151 +description, pages 18, image webp (6 requests, 7s) |
 | `[EN]MangaTrend.lua` | MangaThemesia | https://mangatrend.org | FAIL | popular: no series (1 requests, 0s) |
-| `[EN]Novatoon.lua` | MangaThemesia | https://novatoon.com | PASS | popular 20, latest 20, search 'Even' 2, covers 20/20, chapters 17 +description, pages 11, image webp (6 requests, 9s) |
-| `[EN]Rackus.lua` | MangaThemesia | https://rackusreads.com | PASS | popular 29 (last page), latest 29, search 'Winning' 3, covers 29/29, chapters 92 +description, pages 16, image webp (6 requests, 11s) |
+| `[EN]Novatoon.lua` | MangaThemesia | https://novatoon.com | PASS | popular 20, latest 20, search 'Even' 2, covers 20/20, chapters 17 +description, pages 11, image webp (6 requests, 12s) |
+| `[EN]Rackus.lua` | MangaThemesia | https://rackusreads.com | PASS | popular 29 (last page), latest 29, search 'Winning' 3, covers 29/29, chapters 92 +description, pages 16, image webp (6 requests, 10s) |
 | `[EN]RavenScans.lua` | MangaThemesia | https://ravenscans.org | FAIL | popular: Raven Scans: Cloudflare challenge (list) (1 requests, 0s) |
 | `[EN]Wildtoon.lua` | MangaThemesia | https://wildtoon.com | FAIL | popular: Wildtoon: Cloudflare challenge (list) (1 requests, 0s) |
 | `[ES]BokugenTranslation.lua` | MangaThemesia | https://bokugents.com | FAIL | popular: BokugenTranslation: Cloudflare challenge (list) (1 requests, 0s) |
-| `[ES]BymichiScan.lua` | MangaThemesia | https://bymichiby.com | PASS | popular 20, latest 20, search 'Hattori' 1, covers 20/20, chapters 9 +description, pages 66, image webp (6 requests, 3s) |
+| `[ES]BymichiScan.lua` | MangaThemesia | https://bymichiby.com | PASS | popular 20, latest 20, search 'Hattori' 1, covers 20/20, chapters 9 +description, pages 66, image webp (6 requests, 2s) |
 | `[ES]CerberusSeries.lua` | MangaThemesia | https://legionscans.com/wp | FAIL | popular: no series (1 requests, 0s) |
-| `[ES]NekoScans.lua` | MangaThemesia | https://nekoproject.org | PASS | popular 10, latest 10, search 'Cruzando' 1, covers 10/10, chapters 75 +description, pages 20, image jpg (6 requests, 3s) |
+| `[ES]NekoScans.lua` | MangaThemesia | https://nekoproject.org | PASS | popular 10, latest 10, search 'Cruzando' 1, covers 10/10, chapters 75 +description, pages 20, image jpg (6 requests, 2s) |
 | `[ES]RakuenTranslations.lua` | MangaThemesia | https://rakuentranslations.com | PASS | popular 20, latest 20, search 'Class' 3, covers 20/20, chapters 71 +description, pages 24, image jpg (6 requests, 3s) |
-| `[ES]UchuujinProjects.lua` | MangaThemesia | https://uchuujinmangas.com | PASS | popular 20, latest 20, search 'Elegante' 2, covers 20/20, chapters 233 +description, pages 29, image webp (6 requests, 4s) |
-| `[ES]UnderTranslations.lua` | MangaThemesia | https://undertranslations.com | PASS | popular 20, latest 20, search 'Duque' 2, covers 20/20, chapters 15 +description, pages 13, image jpg (6 requests, 10s) |
-| `[FR]Lelmanga.lua` | MangaThemesia | https://www.lelmanga.com | FAIL | popular: Lelmanga: Cloudflare challenge (list) (1 requests, 0s) |
-| `[ID]Dojingnet.lua` | MangaThemesia | https://dojing.net | PASS | popular 12, latest 12, search 'Lustful' 1, covers 12/12, chapters 1, pages 46, image webp (6 requests, 4s) |
-| `[ID]Kanzenin.lua` | MangaThemesia | https://kanzenin.info | PASS | popular 27, latest 27, search 'Pleasure' 5, covers 27/27, chapters 151 +description, pages 14, image jpg (6 requests, 5s) |
+| `[ES]UchuujinProjects.lua` | MangaThemesia | https://uchuujinmangas.com | PASS | popular 20, latest 20, search 'Elegante' 2, covers 20/20, chapters 233 +description, pages 29, image webp (6 requests, 3s) |
+| `[ES]UnderTranslations.lua` | MangaThemesia | https://undertranslations.com | PASS | popular 20, latest 20, search 'Duque' 2, covers 20/20, chapters 15 +description, pages 13, image jpg (6 requests, 8s) |
+| `[FR]Lelmanga.lua` | MangaThemesia | https://www.lelmanga.com | FAIL | popular: Lelmanga: Cloudflare challenge (list) (1 requests, 1s) |
+| `[ID]Dojingnet.lua` | MangaThemesia | https://dojing.net | PASS | popular 12, latest 12, search 'Lustful' 1, covers 12/12, chapters 1, pages 46, image webp (6 requests, 1s) |
+| `[ID]Kanzenin.lua` | MangaThemesia | https://kanzenin.info | PASS | popular 27, latest 27, search 'Pleasure' 5, covers 27/27, chapters 151 +description, pages 14, image jpg (6 requests, 4s) |
 | `[ID]Kombatch.lua` | MangaThemesia | https://kombatch.cc | FAIL | popular: no series (1 requests, 0s) |
-| `[ID]KomikDewasaArt.lua` | MangaThemesia | https://komikdewasa.art | PASS | popular 20, latest 20, search 'Komik' 20, covers 20/20, chapters 15, pages 15, image jpg (6 requests, 36s) |
-| `[ID]Komikmu.lua` | MangaThemesia | https://komikmu.top | PASS | popular 20, latest 20, search 'Komikus' 7, covers 20/20, chapters 12 +description, pages 10, image jpg (6 requests, 16s) |
-| `[ID]KuroManga.lua` | MangaThemesia | https://kuromanga.id | FAIL | popular: no series (1 requests, 1s) |
-| `[ID]ManhwaLandbaby.lua` | MangaThemesia | https://www.manhwaland.baby | FAIL | popular: ManhwaLand.baby (unoriginal): Cloudflare challenge (list) (1 requests, 1s) |
-| `[ID]ManhwaList.lua` | MangaThemesia | https://m1.manhwalist.my.id | PASS | popular 30, latest 30, search 'Lookism' 3, covers 30/30, chapters 639 +description, pages 27, image jpg (6 requests, 7s) |
-| `[ID]Mihentai.lua` | MangaThemesia | https://mihentai.net | PASS | popular 30, latest 30, search 'Manbiki' 1, covers 30/30, chapters 3 +description, pages 43, image jpg (6 requests, 4s) |
+| `[ID]KomikDewasaArt.lua` | MangaThemesia | https://komikdewasa.art | PASS | popular 20, latest 20, search 'Komik' 20, covers 20/20, chapters 15, pages 15, image jpg (6 requests, 8s) |
+| `[ID]Komikmu.lua` | MangaThemesia | https://komikmu.top | PASS | popular 20, latest 20, search 'Komikus' 7, covers 20/20, chapters 12 +description, pages 10, image jpg (6 requests, 5s) |
+| `[ID]KuroManga.lua` | MangaThemesia | https://kuromanga.id | FAIL | popular: no series (1 requests, 0s) |
+| `[ID]ManhwaLandbaby.lua` | MangaThemesia | https://www.manhwaland.baby | FAIL | popular: ManhwaLand.baby (unoriginal): Cloudflare challenge (list) (1 requests, 0s) |
+| `[ID]ManhwaList.lua` | MangaThemesia | https://m1.manhwalist.my.id | PASS | popular 30, latest 30, search 'Lookism' 3, covers 30/30, chapters 639 +description, pages 27, image jpg (6 requests, 12s) |
+| `[ID]Mihentai.lua` | MangaThemesia | https://mihentai.net | PASS | popular 30, latest 30, search 'Manbiki' 1, covers 30/30, chapters 3 +description, pages 43, image jpg (6 requests, 5s) |
 | `[ID]Rosyscans.lua` | MangaThemesia | https://rosyscans.com | PASS | popular 30, latest 30, search 'Remarried' 1, covers 30/30, chapters 249 +description, pages 11, image jpg (6 requests, 4s) |
 | `[ID]Sasangeyou.lua` | MangaThemesia | https://sasangeyou.net | PASS | popular 20, latest 20, search 'Saimin' 20, covers 20/20, chapters 10 +description, pages 23, image webp (6 requests, 8s) |
 | `[IT]WalpurgiScan.lua` | MangaThemesia | https://www.walpurgiscan.it | FAIL | popular: no series (1 requests, 1s) |
-| `[TH]Doujin69.lua` | MangaThemesia | https://doujin69.com | PASS | popular 40, latest 40, search 'Secret' 15, covers 40/40, chapters 325, pages 60, image webp (6 requests, 2s) |
+| `[TH]Doujin69.lua` | MangaThemesia | https://doujin69.com | PASS | popular 40, latest 40, search 'Secret' 15, covers 40/40, chapters 325, pages 60, image webp (6 requests, 1s) |
 | `[TH]DoujinMoon.lua` | MangaThemesia | https://doujinmoon.com | PASS | popular 20, latest 20, search 'Seisui' 1, covers 20/20, chapters 28, pages 9, image jpg (6 requests, 5s) |
-| `[TH]EcchiDoujin.lua` | MangaThemesia | https://ecchi-doujin.com | PASS | popular 30, latest 30, search 'FRLEXZ' 1, covers 30/30, chapters 31, pages 3, image jpg (6 requests, 5s) |
+| `[TH]EcchiDoujin.lua` | MangaThemesia | https://ecchi-doujin.com | PASS | popular 30, latest 30, search 'FRLEXZ' 1, covers 30/30, chapters 31, pages 3, image jpg (6 requests, 4s) |
 | `[TH]FinManga.lua` | MangaThemesia | https://www.fin-manga.com | PASS | popular 20, latest 20, search 'Payment' 1, covers 20/20, chapters 46 +description, pages 16, image webp (6 requests, 1s) |
-| `[TH]GodDoujin.lua` | MangaThemesia | https://god-doujin.com | PASS | popular 10, latest 10, search 'MILF' 8, covers 10/10, chapters 157 +description, pages 51, image webp (6 requests, 6s) |
+| `[TH]GodDoujin.lua` | MangaThemesia | https://god-doujin.com | PASS | popular 10, latest 10, search 'MILF' 8, covers 10/10, chapters 157 +description, pages 51, image webp (6 requests, 0s) |
 | `[TH]GodhMan.lua` | MangaThemesia | https://www.godhman.net | PASS | popular 30, latest 30, search 'Theater' 2, covers 30/30, chapters 216, pages 6, image jpg (6 requests, 2s) |
-| `[TH]GoManga.lua` | MangaThemesia | https://www.go-mangax.com | PASS | popular 20, latest 20, search 'Nano' 1, covers 20/20, chapters 342 +description, pages 36, image webp (6 requests, 4s) |
-| `[TH]InuManga.lua` | MangaThemesia | https://www.inu-manga.net | FAIL | popular: no series (1 requests, 0s) |
-| `[TH]MangaNeko.lua` | MangaThemesia | https://manga-neko.com | PASS | popular 20, latest 20, search 'Kingdom' 1, covers 20/20, chapters 822 +description, pages 19, image jpg (6 requests, 8s) |
-| `[TH]Mangastep.lua` | MangaThemesia | https://mangastep.com | PASS | popular 30, latest 30, search 'Solo' 12, covers 30/30, chapters 201 +description, pages 154, image jpg (6 requests, 6s) |
-| `[TH]NTRManga.lua` | MangaThemesia | https://www.ntr-manga.net | PASS | popular 30, latest 30, search 'Wonderful' 1, covers 30/30, chapters 262, pages 37, image jpg (6 requests, 3s) |
-| `[TH]108Read.lua` | MangaThemesia | https://www.108read.com | PASS | popular 20, latest 20, search 'Perfect' 2, covers 20/20, chapters 199 +description, pages 33, image jpg (6 requests, 3s) |
+| `[TH]GoManga.lua` | MangaThemesia | https://www.go-mangax.com | PASS | popular 20, latest 20, search 'Nano' 1, covers 20/20, chapters 342 +description, pages 36, image webp (6 requests, 5s) |
+| `[TH]InuManga.lua` | MangaThemesia | https://www.inu-manga.net | FAIL | popular: no series (1 requests, 1s) |
+| `[TH]MangaNeko.lua` | MangaThemesia | https://manga-neko.com | PASS | popular 20, latest 20, search 'Kingdom' 1, covers 20/20, chapters 822 +description, pages 19, image jpg (6 requests, 6s) |
+| `[TH]Mangastep.lua` | MangaThemesia | https://mangastep.com | PASS | popular 30, latest 30, search 'Solo' 12, covers 30/30, chapters 201 +description, pages 154, image jpg (6 requests, 0s) |
+| `[TH]NTRManga.lua` | MangaThemesia | https://www.ntr-manga.net | PASS | popular 30, latest 30, search 'Wonderful' 1, covers 30/30, chapters 262, pages 37, image jpg (6 requests, 2s) |
+| `[TH]108Read.lua` | MangaThemesia | https://www.108read.com | PASS | popular 20, latest 20, search 'Perfect' 2, covers 20/20, chapters 199 +description, pages 33, image jpg (6 requests, 2s) |
 | `[TH]ReaperTrans.lua` | MangaThemesia | https://reapertrans.com | FAIL | popular: ReaperTrans: empty response (list) (1 requests, 15s) |
 | `[TH]SlowManga.lua` | MangaThemesia | https://www.slowmanga.net | PASS | popular 30, latest 30, search 'I' 30, covers 30/30, chapters 82, pages 11, image jpg (6 requests, 3s) |
-| `[TH]Sodsaime.lua` | MangaThemesia | https://www.xn--l3c0azab5a2gta.com | PASS | popular 40, latest 40, search 'Magic' 40, covers 40/40, chapters 954, pages 60, image jpg (6 requests, 4s) |
-| `[TH]SpeedManga.lua` | MangaThemesia | https://speed-manga.com | PASS | popular 20, latest 20, search 'Eternal' 11, covers 20/20, chapters 593 +description, pages 19, image jpg (6 requests, 4s) |
-| `[TH]TanukiManga.lua` | MangaThemesia | https://www.tanuki-manga.net | FAIL | popular: no series (1 requests, 0s) |
+| `[TH]Sodsaime.lua` | MangaThemesia | https://www.xn--l3c0azab5a2gta.com | PASS | popular 40, latest 40, search 'Magic' 40, covers 40/40, chapters 954, pages 60, image jpg (6 requests, 3s) |
+| `[TH]SpeedManga.lua` | MangaThemesia | https://speed-manga.com | PASS | popular 20, latest 20, search 'Eternal' 11, covers 20/20, chapters 593 +description, pages 19, image jpg (6 requests, 6s) |
+| `[TH]TanukiManga.lua` | MangaThemesia | https://www.tanuki-manga.net | FAIL | popular: no series (1 requests, 1s) |
 | `[TH]ThaiManga.lua` | MangaThemesia | https://www.thaimanga.net | FAIL | popular: ThaiManga: empty response (list) (1 requests, 10s) |
-| `[TH]ToomTamManga.lua` | MangaThemesia | https://toomtam-manga.com | PASS | popular 30, latest 30, search 'World' 30, covers 30/30, chapters 194 +description, pages 66, image jpg (6 requests, 5s) |
-| `[TH]ToonHunter.lua` | MangaThemesia | https://toonhunter.com | PASS | popular 30, latest 30, search 'Landlady' 2, covers 30/30, chapters 151 +description, pages 5, image jpg (6 requests, 6s) |
-| `[TH]UpManga.lua` | MangaThemesia | https://www.up-manga.com | PASS | popular 20, latest 20, search 'Solo' 7, covers 20/20, chapters 208 +description, pages 1, image jpg (6 requests, 4s) |
-| `[TR]AmangaPlanet.lua` | MangaThemesia | https://www.amangaplanet.com.tr | PASS | popular 20 (last page), latest 20, search 'eytani' 2, covers 20/20, chapters 101 +description, pages 16, image webp (6 requests, 8s) |
-| `[TR]ArcuraFansub.lua` | MangaThemesia | https://arcurafansub.com | FAIL | popular: Arcura Fansub: Cloudflare challenge (list) (1 requests, 1s) |
-| `[TR]Gaiatoon.lua` | MangaThemesia | https://gaiatoon.com | PASS | popular 20, latest 20, search 'Ters' 6, covers 20/20, chapters 138 +description, pages 12, image webp (7 requests, 7s) |
-| `[TR]MangaKusu.lua` | MangaThemesia | https://mangakusu.com | FAIL | popular: Manga Kusu: Cloudflare challenge (list) (1 requests, 1s) |
-| `[TR]NirvanaManga.lua` | MangaThemesia | https://nirvanamanga.com | FAIL | popular: no series (1 requests, 0s) |
-| `[TR]SereinScan.lua` | MangaThemesia | https://sereinscan.com | PASS | popular 20, latest 20, search 'Caninin' 4, covers 20/20, chapters 216 +description, pages 11, image jpg (6 requests, 14s) |
+| `[TH]ToomTamManga.lua` | MangaThemesia | https://toomtam-manga.com | PASS | popular 30, latest 30, search 'World' 30, covers 30/30, chapters 194 +description, pages 66, image jpg (6 requests, 7s) |
+| `[TH]ToonHunter.lua` | MangaThemesia | https://toonhunter.com | PASS | popular 30, latest 30, search 'Landlady' 2, covers 30/30, chapters 151 +description, pages 5, image jpg (6 requests, 5s) |
+| `[TH]UpManga.lua` | MangaThemesia | https://www.up-manga.com | PASS | popular 20, latest 20, search 'Solo' 7, covers 20/20, chapters 208 +description, pages 1, image jpg (6 requests, 3s) |
+| `[TR]AmangaPlanet.lua` | MangaThemesia | https://www.amangaplanet.com.tr | PASS | popular 20 (last page), latest 20, search 'eytani' 2, covers 20/20, chapters 101 +description, pages 16, image webp (6 requests, 6s) |
+| `[TR]ArcuraFansub.lua` | MangaThemesia | https://arcurafansub.com | FAIL | popular: Arcura Fansub: Cloudflare challenge (list) (1 requests, 0s) |
+| `[TR]Gaiatoon.lua` | MangaThemesia | https://gaiatoon.com | PASS | popular 20, latest 20, search 'Ters' 6, covers 20/20, chapters 138 +description, pages 12, image webp (7 requests, 5s) |
+| `[TR]MangaKusu.lua` | MangaThemesia | https://mangakusu.com | FAIL | popular: Manga Kusu: Cloudflare challenge (list) (1 requests, 0s) |
+| `[TR]NirvanaManga.lua` | MangaThemesia | https://nirvanamanga.com | FAIL | popular: no series (1 requests, 1s) |
+| `[TR]SereinScan.lua` | MangaThemesia | https://sereinscan.com | PASS | popular 20, latest 20, search 'Caninin' 4, covers 20/20, chapters 216 +description, pages 11, image jpg (6 requests, 20s) |
 | `[TR]ShijieScans.lua` | MangaThemesia | https://shijiescans.com | FAIL | popular: Shijie Scans: Cloudflare challenge (list) (1 requests, 1s) |
 | `[TR]ZenithScans.lua` | MangaThemesia | https://zenithscans.com | FAIL | popular: no series (1 requests, 0s) |
-| `[AR]LonerTranslations.lua` | ZeistManga | https://loner-tl.blogspot.com | PASS | popular 3 (last page), latest 3, search 'Dearest' 1, covers 3/3, chapters 98 +description, pages 69, image jpg (8 requests, 3s) |
-| `[AR]MangaAiLand.lua` | ZeistManga | https://manga-ai-land.blogspot.com | PASS | popular 8 (last page), latest 8, search 'Juujika' 1, covers 8/8, chapters 134 +description, pages 22, image jpg (8 requests, 4s) |
-| `[AR]Manhatok.lua` | ZeistManga | https://manhatok.blogspot.com | PASS | popular 11 (last page), latest 11, search 'Blue' 1, covers 11/11, chapters 7 +description, pages 19, image jpg (9 requests, 3s) |
-| `[AR]Murim.lua` | ZeistManga | https://murim-manga.blogspot.com | PARTIAL | popular 20, latest 20, search 'الموريم' 3, covers 2/20, chapters 2, pages: none (7 requests, 3s) |
-| `[AR]XSanoManga.lua` | ZeistManga | https://www.xsano-manga.com | PARTIAL | popular 8 (last page), latest 8, search 'BLUES' 1, covers 8/8, chapters 217 +description, pages: none (9 requests, 4s) |
-| `[ES]DarkRoomFansub.lua` | ZeistManga | https://lector-darkroomfansub.blogspot.com | PARTIAL | popular 20, latest 20, search 'Smoky' 2, covers 20/20, chapters 1 +description, pages: none (6 requests, 2s) |
-| `[ES]DatGarScan.lua` | ZeistManga | https://datgarscanlation.blogspot.com | PASS | popular 20, latest 20, search 'Dream' 1, covers 20/20, chapters 62 +description, pages 32, image jpg (7 requests, 9s) |
-| `[ES]KokkokuteiScanKT.lua` | ZeistManga | https://kokkokuteisukyankt.blogspot.com | PASS | popular 20, latest 20, search 'Tayutau' 1, covers 20/20, chapters 10 +description, pages 38, image jpg (7 requests, 3s) |
-| `[ID]Aarlas.lua` | ZeistManga | https://www.arlas.online | PASS | popular 9 (last page), latest 20, search 'Marry' 1, covers 9/9, chapters 20, pages 31, image jpg (9 requests, 4s) |
-| `[ID]LepoyTL.lua` | ZeistManga | https://www.lepoytl.my.id | PASS | popular 12 (last page), latest 20, search 'Uesugi' 1, covers 12/12, chapters 41 +description, pages 19, image jpg (8 requests, 5s) |
-| `[ID]NgamenKomik.lua` | ZeistManga | https://ngamenkomik05.blogspot.com | PARTIAL | popular 14 (last page), latest 14, search 'Xuanmen' 1, covers 14/14, chapters 3 +description, pages: none (9 requests, 3s) |
-| `[ID]ShiyuraSub.lua` | ZeistManga | https://shiyurasub.blogspot.com | PASS | popular 14 (last page), latest 14, search 'Detektif' 2, covers 14/14, chapters 112 +description, pages 17, image jpg (7 requests, 3s) |
-| `[BR]DuoScans.lua` | ZeistManga | https://duoscanlators.blogspot.com | PASS | popular 3 (last page), latest 2, search 'Wail' 1, covers 3/3, chapters 26, pages 74, image jpg (9 requests, 4s) |
-| `[BR]Ler999.lua` | ZeistManga | https://ler999.blogspot.com | PARTIAL | popular 7 (last page), latest 7, search 'What' 1, covers 6/7, chapters 1 +description, pages: none (9 requests, 3s) |
+| `[AR]LonerTranslations.lua` | ZeistManga | https://loner-tl.blogspot.com | PASS | popular 3 (last page), latest 3, search 'Dearest' 1, covers 3/3, chapters 98 +description, pages 69, image jpg (7 requests, 1s) |
+| `[AR]MangaAiLand.lua` | ZeistManga | https://manga-ai-land.blogspot.com | PASS | popular 8 (last page), latest 8, search 'Juujika' 1, covers 8/8, chapters 134 +description, pages 23, image jpg (7 requests, 2s) |
+| `[AR]Manhatok.lua` | ZeistManga | https://manhatok.blogspot.com | PASS | popular 9 (last page), latest 11, search 'Piece' 1, covers 9/9, chapters 28 +description, pages 5, image jpg (7 requests, 2s) |
+| `[AR]Murim.lua` | ZeistManga | https://murim-manga.blogspot.com | PARTIAL | popular 20, latest 20, search 'الموريم' 3, covers 2/20, chapters 2 +description, pages: none (7 requests, 2s) |
+| `[AR]XSanoManga.lua` | ZeistManga | https://www.xsano-manga.com | PASS | popular 8 (last page), latest 8, search 'BLUES' 1, covers 8/8, chapters 217 +description, pages 20, image jpg (8 requests, 2s) |
+| `[ES]DarkRoomFansub.lua` | ZeistManga | https://lector-darkroomfansub.blogspot.com | PASS | popular 20, latest 20, search 'Smoky' 2, covers 20/20, chapters 1, pages 36, image png (7 requests, 2s) |
+| `[ES]DatGarScan.lua` | ZeistManga | https://datgarscanlation.blogspot.com | PASS | popular 20, latest 20, search 'Dream' 1, covers 20/20, chapters 62 +description, pages 32, image jpg (7 requests, 2s) |
+| `[ES]KokkokuteiScanKT.lua` | ZeistManga | https://kokkokuteisukyankt.blogspot.com | PASS | popular 20, latest 20, search 'Tayutau' 1, covers 20/20, chapters 36 +description, pages 16, image png (9 requests, 3s) |
+| `[ID]Aarlas.lua` | ZeistManga | https://www.arlas.online | PARTIAL | popular 20 (last page), latest 20, search 'Hakanage' 1, covers 20/20, chapters 1, pages: none (7 requests, 3s) |
+| `[ID]LepoyTL.lua` | ZeistManga | https://www.lepoytl.my.id | PASS | popular 12 (last page), latest 20, search 'Uesugi' 1, covers 12/12, chapters 41 +description, pages 20, image jpg (7 requests, 4s) |
+| `[ID]NgamenKomik.lua` | ZeistManga | https://ngamenkomik05.blogspot.com | PASS | popular 14 (last page), latest 14, search 'Xuanmen' 1, covers 14/14, chapters 3, pages 25, image jpg (8 requests, 3s) |
+| `[ID]ShiyuraSub.lua` | ZeistManga | https://shiyurasub.blogspot.com | PASS | popular 14 (last page), latest 14, search 'Detektif' 2, covers 14/14, chapters 112, pages 17, image jpg (7 requests, 2s) |
+| `[BR]DuoScans.lua` | ZeistManga | https://duoscanlators.blogspot.com | PASS | popular 3 (last page), latest 2, search 'Wail' 1, covers 3/3, chapters 3 +description, pages 138, image png (7 requests, 3s) |
+| `[BR]Ler999.lua` | ZeistManga | https://ler999.blogspot.com | PASS | popular 7 (last page), latest 7, search 'What' 1, covers 7/7, chapters 4 +description, pages 6, image jpg (7 requests, 1s) |
 | `[BR]Temakimangs.lua` | ZeistManga | https://temakimangas.blogspot.com | FAIL | popular: no series (2 requests, 1s) |
-| `[TR]Shadoweviri.lua` | ZeistManga | https://shadowceviri.blogspot.com | PASS | popular 6 (last page), latest 11, search 'Doomwar' 1, covers 6/6, chapters 6 +description, pages 24, image jpg (7 requests, 3s) |
-| `[TR]SNSCOEUR.lua` | ZeistManga | https://snscoeurturkey.blogspot.com | PASS | popular 10 (last page), latest 20, search 'Thundercloud' 1, covers 10/10, chapters 9 +description, pages 8, image png (7 requests, 4s) |
+| `[TR]Shadoweviri.lua` | ZeistManga | https://shadowceviri.blogspot.com | PASS | popular 6 (last page), latest 11, search 'Doomwar' 1, covers 6/6, chapters 6 +description, pages 24, image jpg (9 requests, 3s) |
+| `[TR]SNSCOEUR.lua` | ZeistManga | https://snscoeurturkey.blogspot.com | PASS | popular 20 (last page), latest 20, search 'Thundercloud' 1, covers 20/20, chapters 9 +description, pages 6, image png (9 requests, 3s) |
 
 ## Skipped sites
 
