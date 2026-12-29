@@ -4,6 +4,8 @@ Tests catalogs on a PC against the real sites, the way Noboru would use them.
 Usage:
   lua test.lua <catalogs folder> <results.tsv> [shard] [shards] [file]
 
+Set NOBORU_TEST_COVERS=N to also download the first N covers and note their average size.
+
 Needs `curl` in PATH. Requests are made like on the Vita (same user agent and
 headers, `%%` in links and form data becomes `%`). Writes one line per catalog:
 `file<TAB>PASS|PARTIAL|FAIL<TAB>note`. With [file] only that catalog is tested.
@@ -24,6 +26,8 @@ local IS_WINDOWS = package.config:sub(1, 1) == "\\"
 local TEMP = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("[/\\]$", "") .. (IS_WINDOWS and "\\" or "/") .. "noboru-test-" .. shard .. "-"
 local USERAGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36"
 local VERBOSE = os.getenv("NOBORU_TEST_VERBOSE") == "1"
+---With NOBORU_TEST_COVERS=N the first N covers of popular list are downloaded and their average size noted
+local COVER_SAMPLE = tonumber(os.getenv("NOBORU_TEST_COVERS") or "") or 0
 
 -- Noboru globals used by catalogs ------------------------------------------------
 
@@ -245,6 +249,27 @@ local function testCatalog(file)
 		end
 	end
 	notes[#notes + 1] = "covers " .. covers .. "/" .. #popular
+	if COVER_SAMPLE > 0 then
+		-- downloads first covers to see how big they are (they are loaded one at a time on the Vita)
+		local total, tried, good = 0, 0, 0
+		for i = 1, #popular do
+			if tried >= COVER_SAMPLE then
+				break
+			end
+			local image = popular[i].ImageLink
+			if type(image) == "table" then
+				tried = tried + 1
+				local body = curl({Link = image.Link, Header1 = image.Header1, Header2 = image.Header2})
+				if imageType(body) then
+					good = good + 1
+					total = total + #body
+				end
+			end
+		end
+		if tried > 0 then
+			notes[#notes + 1] = string.format("cover avg %dKB (%d/%d images)", good > 0 and math.floor(total / good / 1024 + 0.5) or 0, good, tried)
+		end
+	end
 	local chapters, manga
 	for i = 1, math.min(3, #popular) do
 		manga = popular[i]

@@ -66,7 +66,8 @@ lua generator/generate.lua ../keiyoushi ../files.txt .
 lua tester/test.lua parsers results.tsv 1 1 "[EN]Manhwatop.lua"
 ```
 
-Set `NOBORU_TEST_VERBOSE=1` to see every request the tester makes.
+Set `NOBORU_TEST_VERBOSE=1` to see every request the tester makes, and
+`NOBORU_TEST_COVERS=6` to also download the first 6 covers and note their average size.
 
 ## Credits
 

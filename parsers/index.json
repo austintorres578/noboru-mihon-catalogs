@@ -1,9 +1,9 @@
 {
   "name": "Noboru-Mihon Catalogs (Keiyoushi)",
   "catalogs": [
-    {"file": "00_MadaraTheme.lua", "name": "Madara theme (support file)", "sha": "e3a90704453d5029"},
+    {"file": "00_MadaraTheme.lua", "name": "Madara theme (support file)", "sha": "7aff0bc3a1d962f0"},
     {"file": "00_MangaThemesia.lua", "name": "MangaThemesia theme (support file)", "sha": "baa7d31c4dcb4a3e"},
-    {"file": "00_ZeistManga.lua", "name": "ZeistManga theme (support file)", "sha": "c1fb02fd5ba39609"},
+    {"file": "00_ZeistManga.lua", "name": "ZeistManga theme (support file)", "sha": "f6a020b371892bf5"},
     {"file": "[DF]MangaCrazy.lua", "name": "MangaCrazy", "lang": "DIF", "version": 1, "nsfw": true, "sha": "94d2a1639146c5eb"},
     {"file": "[EN]SeraphicDeviltry.lua", "name": "SeraphicDeviltry", "lang": "ENG", "version": 2, "nsfw": true, "sha": "92fc0b3a3ad65635"},
     {"file": "[ES]SeraphicDeviltry.lua", "name": "SeraphicDeviltry", "lang": "ESP", "version": 2, "nsfw": true, "sha": "47a7128bfd443f37"},

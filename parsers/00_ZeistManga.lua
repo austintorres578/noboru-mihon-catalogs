@@ -28,7 +28,7 @@
 ---It doesn't need other support files.
 ---Don't use `string.sub` here: Noboru replaces it with a UTF-8 version.
 
-ZeistManga = {Version = 1}
+ZeistManga = {Version = 2}
 
 local find, match, gmatch, gsub, format, byte, char, lower = string.find, string.match, string.gmatch, string.gsub, string.format, string.byte, string.char, string.lower
 local concat = table.concat
@@ -521,39 +521,79 @@ local function isSize(segment)
 	return true
 end
 
+---Width of covers asked from Blogger (covers are drawn at most about 220 px wide; Keiyoushi asks 600)
+local COVER_SIZE = "w300"
+
 ---@param url string
+---@param size string Blogger size like `"s0"` (full size) or `"w300"`
 ---@return string
----Link of Blogger image at its full size (`toOriginalSize` of Keiyoushi ZeistManga)
-local function originalSize(url)
+---Link of Blogger image at `size` (other links aren't changed)
+local function bloggerSize(url, size)
 	if not (find(url, "^https?://[^/]+%.blogspot%.com/") or find(url, "^https?://[^/]+%.googleusercontent%.com/")) then
 		return url
 	end
 	if find(url, "/img/a/[^/=]+$") then
-		return url .. "=s0"
+		return url .. "=" .. size
 	end
 	local prefix, segment, rest = match(url, "^(.*/)([^/]+)(/[^/]*)$")
 	if segment and isSize(segment) then
-		url = prefix .. "s0" .. rest
+		url = prefix .. size .. rest
 	end
 	local head, last = match(url, "^(.*[/=])([^/=]+)$")
 	if last and isSize(last) then
-		url = head .. "s0"
+		url = head .. size
 	end
 	return url
+end
+
+---@param url string
+---@return string
+---Link of Blogger image at its full size (`toOriginalSize` of Keiyoushi ZeistManga)
+local function originalSize(url)
+	return bloggerSize(url, "s0")
 end
 
 ZeistManga.originalSize = originalSize
 
 ---@param url string
+---@return integer | nil
+---Size number of Blogger image link (`1600` for `/s1600/`, `0` for full size), `nil` if link names none
+local function bloggerSizeNumber(url)
+	local segment = match(url, "/([^/]+)/[^/]*$")
+	if segment and isSize(segment) then
+		return tonumber(match(segment, "^[swh](%d+)"))
+	end
+	local last = match(url, "=([^/=]+)$")
+	if last and isSize(last) then
+		return tonumber(match(last, "^[swh](%d+)"))
+	end
+	return nil
+end
+
+---@param url string
 ---@return string
----Cover link without cropping, 600 px wide (`getThumbnail` of Keiyoushi ZeistManga)
+---Link of Blogger cover at size that is enough for Noboru (links that already name a fitting size are kept)
+local function coverSize(url)
+	local size = bloggerSizeNumber(url)
+	-- other small sizes are kept: Blogger may make a new copy of an image at better quality and so bigger
+	if size and size >= 150 and size <= 400 then
+		return url
+	end
+	return bloggerSize(url, COVER_SIZE)
+end
+
+ZeistManga.coverSize = coverSize
+
+---@param url string
+---@return string
+---Cover link without cropping (`getThumbnail` of Keiyoushi ZeistManga, but 300 px wide instead of 600)
 local function thumbnail(url)
-	url = gsub(url, "/s[^/]-%-c/", "/w600/")
+	url = gsub(url, "/s[^/]-%-c/", "/" .. COVER_SIZE .. "/")
 	local head = match(url, "^(.*)=s.+%-c$")
 	if head then
-		url = head .. "=w600"
+		url = head .. "=" .. COVER_SIZE
 	end
-	return url
+	return coverSize(url)
 end
 
 ZeistManga.thumbnail = thumbnail
@@ -726,6 +766,7 @@ local function addFeedSeries(self, feed, dt)
 				local content = feedText(entry.content)
 				local tag = content and match(content, "<img%s[^>]*>")
 				cover = tag and absolute(self, getAttr(tag, "src"))
+				cover = cover and coverSize(cover)
 			end
 			local image = cover and {Link = cover, Header1 = "Referer: " .. self.Link .. "/", Header2 = IMAGE_HEADER} or ""
 			local url = self.Zeist.Origin .. path
@@ -778,6 +819,7 @@ local function getPopular(self, dt)
 			local _, _, imgTag = find(html, "(<img%s[^>]*>)", item.S)
 			if imgTag and find(html, "<img%s", item.S) <= item.InnerEnd then
 				cover = absolute(self, getAttr(imgTag, "src"))
+				cover = cover and coverSize(cover)
 			end
 			local image = cover and {Link = cover, Header1 = "Referer: " .. self.Link .. "/", Header2 = IMAGE_HEADER} or ""
 			local url = cfg.Origin .. path

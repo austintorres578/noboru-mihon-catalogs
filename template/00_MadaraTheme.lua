@@ -25,7 +25,7 @@
 ---as a support file: it is installed with the first catalog and loaded before catalogs.
 ---Don't use `string.sub` here: Noboru replaces it with a UTF-8 version.
 
-MadaraTheme = {Version = 1}
+MadaraTheme = {Version = 2}
 
 local find, match, gmatch, gsub, format = string.find, string.match, string.gmatch, string.gsub, string.format
 local concat = table.concat
@@ -237,6 +237,9 @@ end
 
 MadaraTheme.linkPath = linkPath
 
+---Covers are drawn 180 px wide in lists (about 220 px in Details), so smaller copies are enough
+local COVER_MIN_WIDTH = 180
+
 ---@param srcset string
 ---@return string | nil
 ---Biggest image of `srcset` attribute
@@ -254,6 +257,48 @@ local function srcsetImage(srcset)
 	end
 	return best or first
 end
+
+---@param srcset string
+---@param minWidth integer
+---@return string | nil link, integer | nil width
+---Smallest image of `srcset` that is at least `minWidth` wide, or the widest if none is
+---(`nil` if `srcset` gives no widths)
+local function srcsetFit(srcset, minWidth)
+	local fit, fitWidth, widest, widestWidth
+	for candidate in gmatch(srcset, "[^,]+") do
+		local url, descriptor = match(candidate, "^%s*(%S+)%s*(%S*)")
+		local width = tonumber(match(descriptor or "", "^(%d+)w$"))
+		if url and width and find(url, "^https?://") then
+			if width >= minWidth and (not fitWidth or width < fitWidth) then
+				fit, fitWidth = url, width
+			end
+			if not widestWidth or width > widestWidth then
+				widest, widestWidth = url, width
+			end
+		end
+	end
+	if fit then
+		return fit, fitWidth
+	end
+	return widest, widestWidth
+end
+
+---@param srcset string
+---@param link string
+---@return integer | nil
+---Width of `link`: from its `srcset` entry or from WordPress size in file name (`cover-175x238.jpg`)
+local function knownWidth(srcset, link)
+	for candidate in gmatch(srcset, "[^,]+") do
+		local url, descriptor = match(candidate, "^%s*(%S+)%s*(%S*)")
+		local width = tonumber(match(descriptor or "", "^(%d+)w$"))
+		if url == link and width then
+			return width
+		end
+	end
+	return tonumber(match(link, "%-(%d+)x%d+%.%a+$"))
+end
+
+MadaraTheme.srcsetFit = srcsetFit
 
 local IMAGE_ATTRIBUTES = {"data-src", "data-lazy-src", "data-lzl-src", "data-cfsrc", "data-manga-src"}
 
@@ -277,6 +322,31 @@ local function imageFromTag(self, tag)
 	end
 	return absolute(self, getAttr(tag, "src"))
 end
+
+---@param self table parser
+---@param tag string text of `<img ...>` tag
+---@return string | nil
+---Link of cover: like `imageFromTag`, but a smaller copy from `srcset` when that one is bigger than needed
+local function coverFromTag(self, tag)
+	local normal = imageFromTag(self, tag)
+	local srcset = getAttr(tag, "data-srcset") or getAttr(tag, "srcset")
+	if not srcset then
+		return normal
+	end
+	local fit, fitWidth = srcsetFit(srcset, COVER_MIN_WIDTH)
+	fit = absolute(self, fit)
+	if not fit then
+		return normal
+	end
+	local width = normal and knownWidth(srcset, normal)
+	if width and width <= fitWidth then
+		-- site already gives a small cover
+		return normal
+	end
+	return fit
+end
+
+MadaraTheme.coverFromTag = coverFromTag
 
 ---@param text string
 ---@return string | nil
@@ -401,7 +471,7 @@ local function parseArchive(self, html, dt)
 				seen[path] = true
 				local name = inlineText(inner)
 				local imgStart, _, imgTag = find(html, "(<img%s[^>]*>)", s)
-				local cover = imgStart and imgStart < limit and imageFromTag(self, imgTag) or nil
+				local cover = imgStart and imgStart < limit and coverFromTag(self, imgTag) or nil
 				local image = cover and {Link = cover, Header1 = "Referer: " .. self.Link .. "/"} or ""
 				local manga = CreateManga(name ~= "" and name or path, path, image, self.ID, url, url)
 				if manga then
