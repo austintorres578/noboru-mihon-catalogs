@@ -16,7 +16,7 @@
 ---It doesn't need other support files.
 ---Don't use `string.sub` here: Noboru replaces it with a UTF-8 version.
 
-MangaThemesia = {Version = 1}
+MangaThemesia = {Version = 2}
 
 local find, match, gmatch, gsub, format, byte, char = string.find, string.match, string.gmatch, string.gsub, string.format, string.byte, string.char
 local concat = table.concat
@@ -380,8 +380,10 @@ end
 
 ---@param text string
 ---@return string
----Decodes base64 (characters that aren't base64 are skipped)
+---Decodes base64 (characters that aren't base64 are skipped).
+---No `//`: the Vita runs Lua 5.2.
 local function decodeBase64(text)
+	local floor = math.floor
 	local out, bits, count = {}, 0, 0
 	for i = 1, #text do
 		local value = BASE64[byte(text, i)]
@@ -389,15 +391,15 @@ local function decodeBase64(text)
 			bits = bits * 64 + value
 			count = count + 1
 			if count == 4 then
-				out[#out + 1] = char(bits // 65536 % 256, bits // 256 % 256, bits % 256)
+				out[#out + 1] = char(floor(bits / 65536) % 256, floor(bits / 256) % 256, bits % 256)
 				bits, count = 0, 0
 			end
 		end
 	end
 	if count == 3 then
-		out[#out + 1] = char(bits // 1024 % 256, bits // 4 % 256)
+		out[#out + 1] = char(floor(bits / 1024) % 256, floor(bits / 4) % 256)
 	elseif count == 2 then
-		out[#out + 1] = char(bits // 16 % 256)
+		out[#out + 1] = char(floor(bits / 16) % 256)
 	end
 	return concat(out)
 end
