@@ -1,0 +1,388 @@
+--[[
+Makes Noboru-Mihon catalogs from Keiyoushi sites that use the Madara template.
+
+Usage:
+  lua generate.lua <extensions-source folder> <list of files> <output folder> [results.tsv]
+
+<list of files> has paths relative to the extensions-source folder, one per line:
+every src/<lang>/<name>/build.gradle.kts and every .kt file under src/<lang>/<name>/src.
+(`git ls-files "src/*/*/build.gradle.kts" "src/*/*/src/*.kt"` gives it.)
+
+[results.tsv] is optional output of tester/test.lua: `file<TAB>status<TAB>note` lines.
+Catalogs whose status is FAIL are left out of index.json and get no file.
+
+Writes <output>/parsers/*.lua, <output>/parsers/index.json and <output>/REPORT.md.
+]]
+
+local source, listFile, output, resultsFile = arg[1], arg[2], arg[3], arg[4]
+if not (source and listFile and output) then
+	io.stderr:write("usage: lua generate.lua <extensions-source> <file list> <output> [results.tsv]\n")
+	os.exit(1)
+end
+
+local TEMPLATE_FILE = "00_MadaraTheme.lua"
+local SCRIPT_DIR = (arg[0]:match("^(.*)[/\\][^/\\]*$") or ".")
+local TEMPLATE_PATH = SCRIPT_DIR .. "/../template/" .. TEMPLATE_FILE
+
+---Keiyoushi language -> Noboru language code and file tag
+local LANGUAGES = {
+	en = {"ENG", "EN"},
+	es = {"ESP", "ES"},
+	["es-419"] = {"ESP", "ES"},
+	["pt-BR"] = {"BRA", "BR"},
+	pt = {"PRT", "PT"},
+	ru = {"RUS", "RU"},
+	de = {"DEU", "DE"},
+	fr = {"FRA", "FR"},
+	id = {"IDN", "ID"},
+	it = {"ITA", "IT"},
+	ja = {"JAP", "JP"},
+	ko = {"KOR", "KR"},
+	pl = {"POL", "PL"},
+	tr = {"TUR", "TR"},
+	vi = {"VIE", "VI"},
+	th = {"THA", "TH"},
+	ar = {"ARA", "AR"},
+	uk = {"UKR", "UK"},
+	zh = {"CHN", "CN"},
+	["zh-Hans"] = {"CHN", "CN"},
+	ro = {"ROU", "RO"},
+	all = {"DIF", "DF"}
+}
+
+---Overrides that change only things Noboru doesn't show (details, dates, filters, settings screen, ...)
+local HARMLESS = {}
+for name in ([[
+chapterDateFormat chapterDatesWithoutYear parseChapterDate chapterDateSelector
+mangaDetailsSelectorStatus mangaDetailsSelectorTitle mangaDetailsSelectorDescription mangaDetailsSelectorThumbnail
+mangaDetailsSelectorAuthor mangaDetailsSelectorArtist mangaDetailsSelectorGenre mangaDetailsSelectorTag
+altNameSelector seriesTypeSelector titleHasTypeSuffix updatingRegex parseDetails descriptionParagraphs
+completedStatus ongoingStatus hiatusStatus cancelledStatus droppedStatus
+genreDirectory fetchFilterData getFilterList filterGenresSelector supportsFilterFetching
+orderByFilterOptions statusFilterOptions adultFilterOptions genreConditionFilterOptions
+getMangaByUrl getMangasByUrl getMangaUrl getChapterUrl getHomeUrl supportsRelatedMangas getRelatedMangaList
+setupPreferenceScreen supportsLatest sendViewCount supportsPostId
+id versionId lang name baseUrl
+]]):gmatch("%S+") do
+	HARMLESS[name] = true
+end
+
+---Overrides that are read as catalog settings
+local SETTINGS = {
+	chapterMode = true,
+	mangaSubString = true,
+	filterNonMangaItems = true,
+	chapterAjaxPaginatedParam = true,
+	orderQueryParameter = true,
+	searchQueryParameter = true,
+	ajaxTemplate = true,
+	pageSize = true,
+	configureClient = true
+}
+
+local SUPPORTED_CHAPTER_MODES = {
+	MangaPage = true,
+	MangaAjax = true,
+	MangaAjaxPaginated = true,
+	AdminAjax = true,
+	AdminAjaxGetChapters = true
+}
+
+local function readFile(path)
+	local f = io.open(path, "rb")
+	if not f then
+		return nil
+	end
+	local text = f:read("a")
+	f:close()
+	return text
+end
+
+local function writeFile(path, text)
+	local f = assert(io.open(path, "wb"))
+	f:write(text)
+	f:close()
+end
+
+---FNV-1a hash of text as 16 hex digits (the extension manager only compares it)
+local function hash(text)
+	local h = 0xcbf29ce484222325
+	for i = 1, #text do
+		h = h ~ text:byte(i)
+		h = h * 0x100000001b3
+	end
+	return string.format("%016x", h)
+end
+
+local function luaString(text)
+	return '"' .. text:gsub("\\", "\\\\"):gsub('"', '\\"'):gsub("\n", "\\n") .. '"'
+end
+
+local function jsonString(text)
+	return '"' .. text:gsub("\\", "\\\\"):gsub('"', '\\"'):gsub("\n", "\\n") .. '"'
+end
+
+---Kotlin string literal value after `name ... =` on one line
+local function kotlinString(text, name)
+	return text:match("override%s+[%w%s]-val%s+" .. name .. "[^\n=]*=%s*\"([^\"\n]*)\"%s*\n")
+		or text:match("override%s+[%w%s]-val%s+" .. name .. "[^\n]-get%(%)%s*=%s*\"([^\"\n]*)\"%s*\n")
+end
+
+---@return table | nil settings, string | nil reason why site isn't supported
+local function readSettings(kotlin)
+	local settings = {}
+	local base = kotlin:match(":%s*(MadaraNoAjax)%s*%(") or kotlin:match(":%s*(Madara)%s*%(")
+	if not base then
+		return nil, "doesn't extend Madara directly"
+	end
+	settings.Ajax = base == "Madara"
+	local unsupported = {}
+	for line in kotlin:gmatch("override[^\n]*") do
+		local name = line:match("%f[%w]va[lr]%s+([%w_]+)") or line:match("%f[%w]fun%s+[%w_%.<>]-([%w_]+)%s*%(")
+		if name and not HARMLESS[name] and not SETTINGS[name] then
+			unsupported[#unsupported + 1] = name
+		end
+	end
+	if kotlin:find("archivePathFromHome") then
+		unsupported[#unsupported + 1] = "archivePathFromHome"
+	end
+	for _, word in ipairs({"addInterceptor", "answerWebShield", "answerReaderChecks", "cookieJar", "headersBuilder"}) do
+		if kotlin:find(word, 1, true) then
+			unsupported[#unsupported + 1] = word
+		end
+	end
+	if #unsupported > 0 then
+		table.sort(unsupported)
+		local unique, last = {}, nil
+		for _, v in ipairs(unsupported) do
+			if v ~= last then
+				unique[#unique + 1] = v
+			end
+			last = v
+		end
+		return nil, "custom code: " .. table.concat(unique, ", ")
+	end
+	if kotlin:find("override[^\n]-chapterMode") then
+		local mode = kotlin:match("override[^\n]-chapterMode[^\n]-ChapterMode%.(%w+)")
+		if not mode then
+			return nil, "chapterMode isn't constant"
+		elseif not SUPPORTED_CHAPTER_MODES[mode] then
+			return nil, "chapter mode " .. mode
+		end
+		settings.Chapters = mode
+	end
+	local function stringSetting(kotlinName, luaName)
+		if kotlin:find("override[^\n]-%f[%w]" .. kotlinName .. "%f[^%w]") then
+			local value = kotlinString(kotlin, kotlinName)
+			if not value then
+				return false
+			end
+			settings[luaName] = value
+		end
+		return true
+	end
+	if not stringSetting("mangaSubString", "Path") then
+		return nil, "mangaSubString isn't constant"
+	end
+	if not stringSetting("chapterAjaxPaginatedParam", "PageParam") or not stringSetting("orderQueryParameter", "OrderParam") or not stringSetting("searchQueryParameter", "SearchParam") or not stringSetting("ajaxTemplate", "Template") then
+		return nil, "setting isn't constant"
+	end
+	if kotlin:find("override[^\n]-filterNonMangaItems") then
+		local value = kotlin:match("override[^\n]-filterNonMangaItems[^\n]-=%s*(%a+)")
+		if value ~= "true" and value ~= "false" then
+			return nil, "filterNonMangaItems isn't constant"
+		end
+		settings.FilterNonManga = value == "true"
+	end
+	if kotlin:find("override[^\n]-pageSize") then
+		local value = tonumber(kotlin:match("override[^\n]-pageSize[^\n]-=%s*(%d+)"))
+		if not value then
+			return nil, "pageSize isn't constant"
+		end
+		settings.PageSize = value
+	end
+	return settings
+end
+
+---@return table extension `{Name, Version, Warning, Sources = {{Lang, BaseUrl, Name}}}`
+local function readGradle(text)
+	local ext = {Sources = {}}
+	local head = text:gsub("source%s*%b{}", "")
+	ext.Name = head:match('%f[%w]name%s*=%s*"([^"]*)"')
+	ext.Version = tonumber(head:match("versionCode%s*=%s*(%d+)")) or 0
+	ext.Warning = head:match("contentWarning%s*=%s*ContentWarning%.(%a+)") or "SAFE"
+	ext.Theme = head:match('theme%s*=%s*"([^"]*)"')
+	for block in text:gmatch("source%s*(%b{})") do
+		ext.Sources[#ext.Sources + 1] = {
+			Lang = block:match('lang%s*=%s*"([^"]*)"'),
+			BaseUrl = block:match('baseUrl%s*=%s*"([^"]*)"'),
+			Name = block:match('name%s*=%s*"([^"]*)"')
+		}
+	end
+	return ext
+end
+
+local function settingsCode(settings)
+	local keys = {}
+	for k in pairs(settings) do
+		keys[#keys + 1] = k
+	end
+	table.sort(keys)
+	local parts = {}
+	for _, k in ipairs(keys) do
+		local v = settings[k]
+		if type(v) == "string" then
+			v = luaString(v)
+		else
+			v = tostring(v)
+		end
+		parts[#parts + 1] = "\t" .. k .. " = " .. v
+	end
+	return "{\n" .. table.concat(parts, ",\n") .. "\n}"
+end
+
+-- read list of files
+local gradles, kotlinByDir = {}, {}
+for line in io.lines(listFile) do
+	line = line:gsub("\\", "/"):gsub("%s+$", "")
+	local dir = line:match("^(src/[^/]+/[^/]+)/build%.gradle%.kts$")
+	if dir then
+		gradles[#gradles + 1] = dir
+	else
+		dir = line:match("^(src/[^/]+/[^/]+)/src/.+%.kt$")
+		if dir then
+			kotlinByDir[dir] = kotlinByDir[dir] or {}
+			table.insert(kotlinByDir[dir], line)
+		end
+	end
+end
+table.sort(gradles)
+
+local results = {}
+if resultsFile then
+	for line in io.lines(resultsFile) do
+		local file, status, note = line:match("^([^\t]+)\t([^\t]+)\t?(.*)$")
+		if file then
+			results[file] = {Status = status, Note = note}
+		end
+	end
+end
+
+local template = assert(readFile(TEMPLATE_PATH), "can't read " .. TEMPLATE_PATH)
+local catalogsDir = output .. "/parsers"
+local made, skipped, usedFiles, usedIDs = {}, {}, {}, {}
+
+for _, dir in ipairs(gradles) do
+	local ext = readGradle(readFile(source .. "/" .. dir .. "/build.gradle.kts") or "")
+	if ext.Theme == "madara" then
+		local kotlin = {}
+		for _, path in ipairs(kotlinByDir[dir] or {}) do
+			kotlin[#kotlin + 1] = readFile(source .. "/" .. path) or ""
+		end
+		local settings, reason = readSettings(table.concat(kotlin, "\n"))
+		for _, src in ipairs(ext.Sources) do
+			local language = LANGUAGES[src.Lang or ""]
+			local entry = {Dir = dir, Name = ext.Name or dir:match("[^/]+$"), Lang = src.Lang or "?", BaseUrl = src.BaseUrl}
+			if not settings then
+				entry.Reason = reason
+			elseif not language then
+				entry.Reason = "language " .. tostring(src.Lang) .. " has no Noboru code"
+			elseif not src.BaseUrl or not src.BaseUrl:find("^https?://") then
+				entry.Reason = "no constant baseUrl"
+			end
+			if entry.Reason then
+				skipped[#skipped + 1] = entry
+			else
+				local plain = entry.Name:gsub("%b()", ""):gsub("[^%w]", "")
+				if plain == "" then
+					plain = dir:match("[^/]+$")
+				end
+				local file = "[" .. language[2] .. "]" .. plain .. ".lua"
+				if usedFiles[file] then
+					file = "[" .. language[2] .. "]" .. plain .. dir:match("[^/]+$") .. ".lua"
+				end
+				usedFiles[file] = true
+				local id = plain:upper() .. language[1] .. "_KMD"
+				local n = 2
+				while usedIDs[id] do
+					id = plain:upper() .. language[1] .. n .. "_KMD"
+					n = n + 1
+				end
+				usedIDs[id] = true
+				local name = entry.Name:gsub('"', "'")
+				local version = math.max(1, ext.Version)
+				local nsfw = ext.Warning == "NSFW"
+				local code = {
+					"-- Noboru-Mihon catalog made from keiyoushi/extensions-source (Apache License 2.0)",
+					"-- Source: " .. dir .. " (versionCode " .. ext.Version .. "), Madara template",
+					"-- Made by generator/generate.lua: changes here are lost when catalogs are made again",
+					"local catalog = Parser:new(" .. luaString(name) .. ", " .. luaString(src.BaseUrl:gsub("/+$", "")) .. ", " .. luaString(language[1]) .. ", " .. luaString(id) .. ", " .. version .. ")",
+					nsfw and "catalog.NSFW = true" or "catalog.NSFW = false",
+					"if not MadaraTheme then",
+					'\terror("' .. TEMPLATE_FILE .. ' is missing, install it from the same repository", 0)',
+					"end",
+					"MadaraTheme.setup(catalog, " .. settingsCode(settings) .. ")",
+					""
+				}
+				local text = table.concat(code, "\n")
+				-- failed catalogs get no file, so adding the repository by its GitHub link hides them too
+				-- (the workflow makes all files again before testing, so they are tested every week)
+				if not (results[file] and results[file].Status == "FAIL") then
+					writeFile(catalogsDir .. "/" .. file, text)
+				end
+				entry.File, entry.Id, entry.Version, entry.NSFW, entry.Code, entry.Hash = file, id, version, nsfw, language[1], hash(text)
+				entry.Settings = settings
+				made[#made + 1] = entry
+			end
+		end
+	end
+end
+
+writeFile(catalogsDir .. "/" .. TEMPLATE_FILE, template)
+
+-- index.json for the extension manager
+local items = {}
+items[#items + 1] = string.format('    {"file": %s, "name": "Madara theme (support file)", "sha": "%s"}', jsonString(TEMPLATE_FILE), hash(template))
+local listed, failed = 0, 0
+for _, e in ipairs(made) do
+	local result = results[e.File]
+	if result and result.Status == "FAIL" then
+		failed = failed + 1
+	else
+		listed = listed + 1
+		items[#items + 1] = string.format('    {"file": %s, "name": %s, "lang": "%s", "version": %d, "nsfw": %s, "sha": "%s"}', jsonString(e.File), jsonString(e.Name), e.Code, e.Version, e.NSFW and "true" or "false", e.Hash)
+	end
+end
+writeFile(catalogsDir .. "/index.json", '{\n  "name": "Noboru-Mihon Catalogs (Keiyoushi Madara)",\n  "catalogs": [\n' .. table.concat(items, ",\n") .. "\n  ]\n}\n")
+
+-- report
+local report = {
+	"# Catalog report",
+	"",
+	"Made from the Madara sites of [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source).",
+	"",
+	string.format("- Catalogs made: %d", #made),
+	string.format("- Listed in index.json: %d", listed),
+	string.format("- Left out because the last test failed: %d", failed),
+	string.format("- Sites skipped (need code the Vita template doesn't have yet): %d", #skipped),
+	"",
+	"## Catalogs",
+	"",
+	"| File | Site | Test | Note |",
+	"| --- | --- | --- | --- |"
+}
+for _, e in ipairs(made) do
+	local result = results[e.File]
+	report[#report + 1] = string.format("| `%s` | %s | %s | %s |", e.File, e.BaseUrl, result and result.Status or "not tested", result and result.Note or "")
+end
+report[#report + 1] = ""
+report[#report + 1] = "## Skipped sites"
+report[#report + 1] = ""
+report[#report + 1] = "| Keiyoushi folder | Language | Reason |"
+report[#report + 1] = "| --- | --- | --- |"
+for _, e in ipairs(skipped) do
+	report[#report + 1] = string.format("| `%s` | %s | %s |", e.Dir, e.Lang, e.Reason)
+end
+writeFile(output .. "/REPORT.md", table.concat(report, "\n") .. "\n")
+
+print(string.format("made %d catalogs (%d listed, %d failed tests), skipped %d sources", #made, listed, failed, #skipped))

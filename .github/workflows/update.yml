@@ -1,0 +1,81 @@
+name: Update catalogs
+
+# Makes the catalogs again from the newest keiyoushi/extensions-source,
+# tests them against the sites and commits the changes.
+on:
+  schedule:
+    - cron: "17 6 * * 1" # every Monday
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "template/**"
+      - "generator/**"
+      - "tester/**"
+      - ".github/workflows/update.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-catalogs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lua
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
+
+      - name: Get Keiyoushi sources (only build files and Kotlin)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/keiyoushi/extensions-source.git ../keiyoushi
+          cd ../keiyoushi
+          git sparse-checkout set --no-cone '/src/*/*/build.gradle.kts' '/src/*/*/src/**/*.kt' '/LICENSE'
+          git ls-files 'src/*/*/build.gradle.kts' 'src/*/*/src/*.kt' > ../files.txt
+          git rev-parse HEAD > ../keiyoushi-commit.txt
+          wc -l ../files.txt
+
+      - name: Make catalogs
+        run: |
+          rm -f parsers/*.lua parsers/index.json
+          mkdir -p parsers
+          lua5.4 generator/generate.lua ../keiyoushi ../files.txt .
+
+      - name: Test catalogs against the sites
+        # GitHub's servers are blocked by more sites than home connections, so
+        # results are a guide. A catalog is left out of index.json only if it
+        # failed here and in the last saved results too.
+        run: |
+          mkdir -p ../results
+          for i in 1 2 3 4 5 6 7 8; do
+            lua5.4 tester/test.lua parsers ../results/r$i.tsv $i 8 2> ../results/log$i.txt &
+          done
+          wait
+          cat ../results/r*.tsv | sort > ../results/new.tsv
+          touch results.tsv
+          lua5.4 tester/merge.lua results.tsv ../results/new.tsv > ../results/merged.tsv
+          mv ../results/merged.tsv results.tsv
+          cut -f2 results.tsv | sort | uniq -c
+
+      - name: Make index with test results
+        run: |
+          rm -f parsers/*.lua parsers/index.json
+          lua5.4 generator/generate.lua ../keiyoushi ../files.txt . results.tsv
+          echo "Keiyoushi commit: $(cat ../keiyoushi-commit.txt)" > SOURCE.txt
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A parsers REPORT.md results.tsv SOURCE.txt
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update catalogs from keiyoushi/extensions-source"
+            git push
+          fi

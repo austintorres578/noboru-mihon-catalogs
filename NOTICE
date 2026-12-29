@@ -1,0 +1,18 @@
+Noboru-Mihon Catalogs
+
+template/00_MadaraTheme.lua is a Lua port of the Madara site template
+(lib-multisrc/madara) from keiyoushi/extensions-source, and the catalog files in
+parsers/ are made from the site settings (build.gradle.kts and Kotlin sources) of
+that repository:
+
+  https://github.com/keiyoushi/extensions-source
+  Licensed under the Apache License, Version 2.0 (see LICENSE)
+
+The files were changed: the Kotlin code was rewritten in Lua for the Noboru
+manga reader for PS Vita, and only the settings needed by that template are kept.
+
+tester/json.lua is "JSON.lua" by Jeffrey Friedl (http://regex.info/blog/lua/json),
+released under the Creative Commons CC-BY Attribution License, taken unchanged
+from the Noboru source code.
+
+This project is not affiliated with Keiyoushi, Mihon or the sites the catalogs read.
