@@ -113,6 +113,7 @@
     {"file": "[FR]Lelmanga.lua", "name": "Lelmanga", "lang": "FRA", "version": 1, "nsfw": false, "sha": "264d56dc74511eee"},
     {"file": "[ID]Dojingnet.lua", "name": "Dojing.net", "lang": "IDN", "version": 1, "nsfw": true, "sha": "a9eb024b8e0e8746"},
     {"file": "[ID]Kanzenin.lua", "name": "Kanzenin", "lang": "IDN", "version": 1, "nsfw": true, "sha": "dbdf67fba03fe22c"},
+    {"file": "[ID]KomikDewasaArt.lua", "name": "Komik Dewasa Art", "lang": "IDN", "version": 1, "nsfw": true, "sha": "735a406b0d5d870a"},
     {"file": "[ID]Komikmu.lua", "name": "Komikmu", "lang": "IDN", "version": 1, "nsfw": true, "sha": "e8631550c5cd9743"},
     {"file": "[ID]ManhwaList.lua", "name": "Manhwa List", "lang": "IDN", "version": 8, "nsfw": false, "sha": "94e155a284f6700d"},
     {"file": "[ID]Mihentai.lua", "name": "Mihentai", "lang": "IDN", "version": 3, "nsfw": true, "sha": "f551add066862241"},
