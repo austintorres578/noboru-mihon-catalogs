@@ -1,16 +1,17 @@
 # Catalog report
 
-Made from the Madara and MangaThemesia sites of [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source).
+Made from the Madara, MangaThemesia and ZeistManga sites of [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source).
 
-- Catalogs made: 178
-- Listed in index.json: 136
-- Left out because the last test failed: 42
-- Sites skipped (need code the Vita template doesn't have yet): 167
+- Catalogs made: 195
+- Listed in index.json: 152
+- Left out because the last test failed: 43
+- Sites skipped (need code the Vita template doesn't have yet): 186
 
 | Template | Catalogs made | Listed | Sites skipped |
 | --- | --- | --- | --- |
 | Madara | 115 | 91 | 121 |
 | MangaThemesia | 63 | 45 | 46 |
+| ZeistManga | 17 | 16 | 19 |
 
 ## Catalogs
 
@@ -194,6 +195,23 @@ Made from the Madara and MangaThemesia sites of [keiyoushi/extensions-source](ht
 | `[TR]SereinScan.lua` | MangaThemesia | https://sereinscan.com | PASS | popular 20, latest 20, search 'Caninin' 4, covers 20/20, chapters 216 +description, pages 11, image jpg (6 requests, 15s) |
 | `[TR]ShijieScans.lua` | MangaThemesia | https://shijiescans.com | FAIL | popular: Shijie Scans: Cloudflare challenge (list) (1 requests, 1s) |
 | `[TR]ZenithScans.lua` | MangaThemesia | https://zenithscans.com | FAIL | popular: no series (1 requests, 0s) |
+| `[AR]LonerTranslations.lua` | ZeistManga | https://loner-tl.blogspot.com | PASS | popular 3 (last page), latest 3, search 'Dearest' 1, covers 3/3, chapters 98 +description, pages 69, image jpg (7 requests, 2s) |
+| `[AR]MangaAiLand.lua` | ZeistManga | https://manga-ai-land.blogspot.com | PASS | popular 8 (last page), latest 8, search 'Juujika' 1, covers 8/8, chapters 134 +description, pages 23, image jpg (7 requests, 3s) |
+| `[AR]Manhatok.lua` | ZeistManga | https://manhatok.blogspot.com | PASS | popular 9 (last page), latest 11, search 'Piece' 1, covers 9/9, chapters 28 +description, pages 5, image jpg (7 requests, 3s) |
+| `[AR]Murim.lua` | ZeistManga | https://murim-manga.blogspot.com | PARTIAL | popular 20, latest 20, search 'الموريم' 3, covers 2/20, chapters 2 +description, pages: none (7 requests, 3s) |
+| `[AR]XSanoManga.lua` | ZeistManga | https://www.xsano-manga.com | PASS | popular 8 (last page), latest 8, search 'BLUES' 1, covers 8/8, chapters 217 +description, pages 20, image jpg (8 requests, 2s) |
+| `[ES]DarkRoomFansub.lua` | ZeistManga | https://lector-darkroomfansub.blogspot.com | PASS | popular 20, latest 20, search 'Smoky' 2, covers 20/20, chapters 1 +description, pages 36, image png (7 requests, 2s) |
+| `[ES]DatGarScan.lua` | ZeistManga | https://datgarscanlation.blogspot.com | PASS | popular 20, latest 20, search 'Dream' 1, covers 20/20, chapters 62 +description, pages 32, image jpg (7 requests, 4s) |
+| `[ES]KokkokuteiScanKT.lua` | ZeistManga | https://kokkokuteisukyankt.blogspot.com | PASS | popular 20, latest 20, search 'Tayutau' 1, covers 20/20, chapters 10 +description, pages 38, image jpg (7 requests, 3s) |
+| `[ID]Aarlas.lua` | ZeistManga | https://www.arlas.online | PASS | popular 9 (last page), latest 20, search 'Marry' 1, covers 9/9, chapters 20 +description, pages 32, image jpg (7 requests, 2s) |
+| `[ID]LepoyTL.lua` | ZeistManga | https://www.lepoytl.my.id | PASS | popular 12 (last page), latest 20, search 'Uesugi' 1, covers 12/12, chapters 41 +description, pages 20, image jpg (7 requests, 4s) |
+| `[ID]NgamenKomik.lua` | ZeistManga | https://ngamenkomik05.blogspot.com | PASS | popular 8 (last page), latest 14, search 'Webtoon' 1, covers 8/8, chapters 123 +description, pages 22, image jpg (7 requests, 3s) |
+| `[ID]ShiyuraSub.lua` | ZeistManga | https://shiyurasub.blogspot.com | PASS | popular 14 (last page), latest 14, search 'Detektif' 2, covers 14/14, chapters 112 +description, pages 17, image jpg (7 requests, 2s) |
+| `[BR]DuoScans.lua` | ZeistManga | https://duoscanlators.blogspot.com | PASS | popular 2 (last page), latest 2, search 'Wail' 1, covers 2/2, chapters 3 +description, pages 138, image png (7 requests, 3s) |
+| `[BR]Ler999.lua` | ZeistManga | https://ler999.blogspot.com | PASS | popular 7 (last page), latest 7, search 'What' 1, covers 7/7, chapters 4 +description, pages 6, image jpg (7 requests, 4s) |
+| `[BR]Temakimangs.lua` | ZeistManga | https://temakimangas.blogspot.com | FAIL | popular: no series (2 requests, 1s) |
+| `[TR]Shadoweviri.lua` | ZeistManga | https://shadowceviri.blogspot.com | PASS | popular 6 (last page), latest 11, search 'Doomwar' 1, covers 6/6, chapters 6 +description, pages 24, image jpg (7 requests, 2s) |
+| `[TR]SNSCOEUR.lua` | ZeistManga | https://snscoeurturkey.blogspot.com | PASS | popular 10 (last page), latest 20, search 'Thundercloud' 1, covers 10/10, chapters 9 +description, pages 8, image png (7 requests, 3s) |
 
 ## Skipped sites
 
@@ -366,3 +384,22 @@ Made from the Madara and MangaThemesia sites of [keiyoushi/extensions-source](ht
 | `src/tr/raindropfansub` | MangaThemesia | tr | custom code: addInterceptor, chapterListParse, configureClient, cookieJar |
 | `src/tr/strayfansub` | MangaThemesia | tr | custom code: getPageList |
 | `src/tr/summertoon` | MangaThemesia | tr | custom code: chapterFromElement, pageListParse, searchMangaUrl |
+| `src/ar/comicverse` | ZeistManga | ar | custom code: getChapterFeedUrl |
+| `src/ar/reuomanga` | ZeistManga | ar | custom code: getChapterFeedUrl |
+| `src/ar/yokai` | ZeistManga | ar | custom code: getChapterList, supportsChapterFeed |
+| `src/ar/yurimoonsub` | ZeistManga | ar | custom code: getChapterFeedUrl |
+| `src/en/murimscan` | ZeistManga | en | selector pageListSelector = .chapter-raw-content:not(.chapter-raw-content ~ .chapter-raw-content) |
+| `src/es/hibonblscanlation` | ZeistManga | es | custom code: getMangaUpdate, getPageList |
+| `src/es/jentranslation` | ZeistManga | es | custom code: getChapterFeedUrl, getPageList, parseSearchManga |
+| `src/id/inazumanga` | ZeistManga | id | custom code: pageListParse |
+| `src/id/iniotaku` | ZeistManga | id | custom code: parsePopularManga, parseSearchManga |
+| `src/id/lightsaberscanlation` | ZeistManga | id | custom code: parsePopularManga |
+| `src/pt/apenasumafa` | ZeistManga | pt-BR | custom code: getChapterFeedUrl |
+| `src/pt/galaxscanlator` | ZeistManga | pt-BR | custom code: pageListParse, setupPreferenceScreen |
+| `src/pt/hanmokkuscan` | ZeistManga | pt-BR | custom code: parseSearchManga, searchMangaUrl |
+| `src/pt/leitorreverse` | ZeistManga | pt-BR | custom code: getChapterFeedUrl |
+| `src/pt/pinkrosa` | ZeistManga | pt-BR | custom code: getChapterFeedUrl |
+| `src/pt/soloscanlator` | ZeistManga | pt-BR | custom code: parsePopularManga |
+| `src/pt/traducoesdolipe` | ZeistManga | pt-BR | custom code: getChapterFeedUrl, pageListParse |
+| `src/tr/aesirscans` | ZeistManga | tr | custom code: getChapterFeedUrl, getPageList |
+| `src/tr/kazescans` | ZeistManga | tr | custom code: chapterFeedRegex, pageListParse, parsePopularManga, scriptSelector |

@@ -3,6 +3,7 @@
   "catalogs": [
     {"file": "00_MadaraTheme.lua", "name": "Madara theme (support file)", "sha": "e3a90704453d5029"},
     {"file": "00_MangaThemesia.lua", "name": "MangaThemesia theme (support file)", "sha": "baa7d31c4dcb4a3e"},
+    {"file": "00_ZeistManga.lua", "name": "ZeistManga theme (support file)", "sha": "c1fb02fd5ba39609"},
     {"file": "[DF]MangaCrazy.lua", "name": "MangaCrazy", "lang": "DIF", "version": 1, "nsfw": true, "sha": "94d2a1639146c5eb"},
     {"file": "[EN]SeraphicDeviltry.lua", "name": "SeraphicDeviltry", "lang": "ENG", "version": 2, "nsfw": true, "sha": "92fc0b3a3ad65635"},
     {"file": "[ES]SeraphicDeviltry.lua", "name": "SeraphicDeviltry", "lang": "ESP", "version": 2, "nsfw": true, "sha": "47a7128bfd443f37"},
@@ -138,6 +139,22 @@
     {"file": "[TH]UpManga.lua", "name": "Up-Manga", "lang": "THA", "version": 1, "nsfw": false, "sha": "950bfcbe875ad5f5"},
     {"file": "[TR]AmangaPlanet.lua", "name": "Amanga Planet", "lang": "TUR", "version": 2, "nsfw": false, "sha": "6a2d24cabbe90e4c"},
     {"file": "[TR]Gaiatoon.lua", "name": "Gaiatoon", "lang": "TUR", "version": 1, "nsfw": false, "sha": "9499eff66048beec"},
-    {"file": "[TR]SereinScan.lua", "name": "Serein Scan", "lang": "TUR", "version": 1, "nsfw": false, "sha": "734bd064d2ccc3a0"}
+    {"file": "[TR]SereinScan.lua", "name": "Serein Scan", "lang": "TUR", "version": 1, "nsfw": false, "sha": "734bd064d2ccc3a0"},
+    {"file": "[AR]LonerTranslations.lua", "name": "Loner Translations", "lang": "ARA", "version": 1, "nsfw": false, "sha": "3cd0476e7218276c"},
+    {"file": "[AR]MangaAiLand.lua", "name": "Manga Ai Land", "lang": "ARA", "version": 1, "nsfw": false, "sha": "c09de6ed86375776"},
+    {"file": "[AR]Manhatok.lua", "name": "Manhatok", "lang": "ARA", "version": 1, "nsfw": false, "sha": "33a156fa70740698"},
+    {"file": "[AR]Murim.lua", "name": "Murim", "lang": "ARA", "version": 2, "nsfw": false, "sha": "9da87cde4b9fe297"},
+    {"file": "[AR]XSanoManga.lua", "name": "XSano Manga", "lang": "ARA", "version": 1, "nsfw": false, "sha": "16481ec8a4a818f1"},
+    {"file": "[ES]DarkRoomFansub.lua", "name": "Dark Room Fansub", "lang": "ESP", "version": 2, "nsfw": true, "sha": "3dde7fb5c1016dc6"},
+    {"file": "[ES]DatGarScan.lua", "name": "Dat-Gar Scan", "lang": "ESP", "version": 1, "nsfw": false, "sha": "a74e377db6f4db6a"},
+    {"file": "[ES]KokkokuteiScanKT.lua", "name": "Kokkokutei Scan KT", "lang": "ESP", "version": 1, "nsfw": false, "sha": "e0deaff32ac206dc"},
+    {"file": "[ID]Aarlas.lua", "name": "Aarlas", "lang": "IDN", "version": 3, "nsfw": false, "sha": "9706625fe4cc4d8e"},
+    {"file": "[ID]LepoyTL.lua", "name": "LepoyTL", "lang": "IDN", "version": 3, "nsfw": false, "sha": "2acfd6ea12021838"},
+    {"file": "[ID]NgamenKomik.lua", "name": "NgamenKomik", "lang": "IDN", "version": 1, "nsfw": false, "sha": "b68662ac6864d19b"},
+    {"file": "[ID]ShiyuraSub.lua", "name": "ShiyuraSub", "lang": "IDN", "version": 1, "nsfw": false, "sha": "8f80335f9a860cc0"},
+    {"file": "[BR]DuoScans.lua", "name": "Duo Scans", "lang": "BRA", "version": 1, "nsfw": false, "sha": "55063a704b25ebda"},
+    {"file": "[BR]Ler999.lua", "name": "Ler 999", "lang": "BRA", "version": 1, "nsfw": false, "sha": "ebf7b82e252b2f6f"},
+    {"file": "[TR]Shadoweviri.lua", "name": "Shadow Çeviri", "lang": "TUR", "version": 1, "nsfw": false, "sha": "3cbf05354e056c71"},
+    {"file": "[TR]SNSCOEUR.lua", "name": "SNSCOEUR", "lang": "TUR", "version": 1, "nsfw": false, "sha": "a53b384141c2f7c8"}
   ]
 }

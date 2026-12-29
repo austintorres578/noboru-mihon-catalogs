@@ -16,6 +16,7 @@ Templates so far:
 | --- | --- | --- |
 | Madara | 233 | `template/00_MadaraTheme.lua` |
 | MangaThemesia (formerly WPMangaStream / WPMangaReader) | 109 | `template/00_MangaThemesia.lua` |
+| ZeistManga (Blogger sites) | 36 | `template/00_ZeistManga.lua` |
 
 How many catalogs each template gives, and how they did in the last test, is in
 [REPORT.md](REPORT.md).
@@ -29,7 +30,8 @@ each catalog, whether its last test passed, and why skipped sites were skipped.
 2. Choose **+ Add repository**. The keyboard starts with `https://github.com/`;
    finish it as `https://github.com/austintorres578/noboru-mihon-catalogs`.
 3. Install the catalogs you want. The template files (`00_MadaraTheme.lua`,
-   `00_MangaThemesia.lua`) are installed with the first one: catalogs need them.
+   `00_MangaThemesia.lua`, `00_ZeistManga.lua`) are installed with the first one:
+   catalogs need them.
 
 Instead of the short name you can add the index, which lists names, languages and
 NSFW flags without downloading every file first:
@@ -45,8 +47,8 @@ shut down often. If a catalog stops working, check REPORT.md or the error log
 the Actions tab):
 
 1. Downloads only the build files and Kotlin sources of Keiyoushi's extensions.
-2. `generator/generate.lua` makes `parsers/*.lua` for every Madara and
-   MangaThemesia site whose settings the Lua templates understand.
+2. `generator/generate.lua` makes `parsers/*.lua` for every Madara,
+   MangaThemesia and ZeistManga site whose settings the Lua templates understand.
 3. `tester/test.lua` tries each catalog against its site (popular list, search,
    chapters, pages and the first image) with the same headers as the Vita.
 4. A catalog that fails two runs in a row is left out of `parsers/index.json`.

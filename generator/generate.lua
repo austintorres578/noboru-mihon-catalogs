@@ -1,5 +1,5 @@
 --[[
-Makes Noboru-Mihon catalogs from Keiyoushi sites that use the Madara or MangaThemesia template.
+Makes Noboru-Mihon catalogs from Keiyoushi sites that use the Madara, MangaThemesia or ZeistManga template.
 
 Usage:
   lua generate.lua <extensions-source folder> <list of files> <output folder> [results.tsv]
@@ -282,6 +282,130 @@ local function readThemesiaSettings(kotlin)
 	return settings
 end
 
+---ZeistManga overrides that change only things Noboru doesn't show (details, dates, filters)
+local ZEIST_HARMLESS = {}
+for name in ([[
+mangaDetailsParse statusSelectorList authorSelectorList artisSelectorList
+statusOnGoingList statusCompletedList statusHiatusList statusCancelledList statusDroppedList
+getGenreList getStatusList getTypeList getLanguageList getFilterList
+hasFilters hasStatusFilter hasTypeFilter hasLanguageFilter hasGenreFilter
+preferChapterUpdatedDate dateFormat parseDate parseStatus
+getMangaByUrl getMangasByUrl supportRelatedMangasBySearch
+id versionId lang name baseUrl
+]]):gmatch("%S+") do
+	ZEIST_HARMLESS[name] = true
+end
+
+---ZeistManga overrides that are read as catalog settings
+local ZEIST_SETTINGS = {
+	supportsLatest = true,
+	pageListSelector = true,
+	popularMangaSelector = true,
+	popularMangaSelectorTitle = true,
+	popularMangaSelectorUrl = true,
+	chapterCategory = true,
+	includedCategories = true,
+	excludedCategories = true,
+	useNewChapterFeed = true,
+	configureClient = true
+}
+
+---@param selector string
+---@return boolean
+---Checks if CSS selector uses only what 00_ZeistManga.lua understands (tags, #id, .class, [attr], [attr=value], descendants, >, ",")
+local function zeistSelectorSupported(selector)
+	if selector:find("[^%w%s%-_#%.>,%[%]=\"']") then
+		return false
+	end
+	-- attribute selectors only as [name] or [name=value]
+	for attr in selector:gmatch("%b[]") do
+		if not (attr:match("^%[[%w_%-]+%]$") or attr:match("^%[[%w_%-]+=[\"']?[^%]\"']*[\"']?%]$")) then
+			return false
+		end
+	end
+	return not selector:gsub("%b[]", ""):find("[%[%]=\"']")
+end
+
+---@return table | nil settings, string | nil reason why site isn't supported
+local function readZeistSettings(kotlin)
+	if not kotlin:find(":%s*ZeistManga%s*%(") then
+		return nil, "doesn't extend ZeistManga directly"
+	end
+	local settings = {}
+	local unsupported = {}
+	for line in kotlin:gmatch("override[^\n]*") do
+		local name = line:match("%f[%w]va[lr]%s+([%w_]+)") or line:match("%f[%w]fun%s+[%w_%.<>]-([%w_]+)%s*%(")
+		if name and not ZEIST_HARMLESS[name] and not ZEIST_SETTINGS[name] and not name:find("^mangaDetailsSelector") then
+			unsupported[#unsupported + 1] = name
+		end
+	end
+	for _, word in ipairs(UNSAFE_WORDS) do
+		if kotlin:find(word, 1, true) then
+			unsupported[#unsupported + 1] = word
+		end
+	end
+	for line in kotlin:gmatch("override[^\n]-configureClient[^\n]*") do
+		if not line:find("=%s*rateLimit%s*%(") then
+			unsupported[#unsupported + 1] = "configureClient"
+		end
+	end
+	if #unsupported > 0 then
+		return nil, "custom code: " .. uniqueSorted(unsupported)
+	end
+	local function has(kotlinName)
+		return kotlin:find("override[^\n]-%f[%w]" .. kotlinName .. "%f[^%w]") ~= nil
+	end
+	for kotlinName, luaName in pairs({pageListSelector = "PageSelector", popularMangaSelector = "PopularSelector", popularMangaSelectorTitle = "PopularTitleSelector", popularMangaSelectorUrl = "PopularUrlSelector"}) do
+		if has(kotlinName) then
+			local value = kotlinString(kotlin, kotlinName)
+			if not value then
+				return nil, kotlinName .. " isn't constant"
+			elseif not zeistSelectorSupported(value) then
+				return nil, "selector " .. kotlinName .. " = " .. value
+			end
+			settings[luaName] = value
+		end
+	end
+	if has("chapterCategory") then
+		local value = kotlinString(kotlin, "chapterCategory")
+		if not value then
+			return nil, "chapterCategory isn't constant"
+		end
+		settings.ChapterCategory = value
+	end
+	for kotlinName, luaName in pairs({supportsLatest = "SupportsLatest", useNewChapterFeed = "UseNewChapterFeed"}) do
+		if has(kotlinName) then
+			local value = kotlin:match("override[^\n]-%f[%w]" .. kotlinName .. "%f[^%w][^\n]-=%s*(%a+)%s*\n")
+			if value ~= "true" and value ~= "false" then
+				return nil, kotlinName .. " isn't constant"
+			end
+			settings[luaName] = value == "true"
+		end
+	end
+	for kotlinName, luaName in pairs({includedCategories = "Included", excludedCategories = "Excluded"}) do
+		if has(kotlinName) then
+			local line = kotlin:match("override[^\n]-%f[%w]" .. kotlinName .. "%f[^%w]([^\n]*)")
+			local value = line:match("=%s*(.-)%s*$")
+			local items = value and value:match("^listOf%((.*)%)$")
+			local extra = value and (value:match("^super%.[%w_]+%s*%+%s*(\"[^\"]*\")$") or value:match("^super%.[%w_]+%.plus%((.*)%)$"))
+			local list = {}
+			local text = items or extra
+			if not text then
+				return nil, kotlinName .. " isn't a list of texts"
+			end
+			local rest = text:gsub('%s*"([^"]*)"%s*,?', function(item)
+				list[#list + 1] = item
+				return ""
+			end)
+			if rest ~= "" or #list == 0 then
+				return nil, kotlinName .. " isn't a list of texts"
+			end
+			settings[items and luaName or (luaName .. "Extra")] = list
+		end
+	end
+	return settings
+end
+
 ---Templates that have a Lua port: Keiyoushi theme name -> how catalogs are made
 local THEMES = {
 	madara = {
@@ -299,9 +423,18 @@ local THEMES = {
 		Suffix = "_KMT",
 		SupportName = "MangaThemesia theme (support file)",
 		Read = readThemesiaSettings
+	},
+	zeistmanga = {
+		Label = "ZeistManga",
+		File = "00_ZeistManga.lua",
+		Global = "ZeistManga",
+		Suffix = "_KZM",
+		SupportName = "ZeistManga theme (support file)",
+		Read = readZeistSettings
 	}
 }
-local THEME_ORDER = {"madara", "mangathemesia"}
+-- new templates go last, so they never take file names or IDs of catalogs made before
+local THEME_ORDER = {"madara", "mangathemesia", "zeistmanga"}
 
 ---@return table extension `{Name, Version, Warning, Sources = {{Lang, BaseUrl, Name}}}`
 local function readGradle(text)
@@ -332,6 +465,12 @@ local function settingsCode(settings)
 		local v = settings[k]
 		if type(v) == "string" then
 			v = luaString(v)
+		elseif type(v) == "table" then
+			local items = {}
+			for i = 1, #v do
+				items[i] = luaString(v[i])
+			end
+			v = "{" .. table.concat(items, ", ") .. "}"
 		else
 			v = tostring(v)
 		end
@@ -481,7 +620,7 @@ writeFile(catalogsDir .. "/index.json", '{\n  "name": "Noboru-Mihon Catalogs (Ke
 local report = {
 	"# Catalog report",
 	"",
-	"Made from the Madara and MangaThemesia sites of [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source).",
+	"Made from the Madara, MangaThemesia and ZeistManga sites of [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source).",
 	"",
 	string.format("- Catalogs made: %d", #made),
 	string.format("- Listed in index.json: %d", listed),
